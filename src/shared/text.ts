@@ -1,4 +1,4 @@
-// Text effects: decoding scramble, terminal typing, token typing, word split.
+// Text effects: decoding scramble, terminal typing, word split.
 import { gsap } from './lib';
 import { $$, esc } from './dom';
 
@@ -79,35 +79,6 @@ export function typeTerminal(el: HTMLElement, lines: readonly TerminalLine[], si
 
 /** `[className, text]`; an empty class name renders plain text. */
 export type Token = readonly [string, string];
-
-/**
- * Type syntax-highlighted text. Each class gets `prefix` prepended.
- * `cps` = characters per second.
- */
-export function typeTokens(
-  el: HTMLElement,
-  tokens: readonly Token[],
-  { prefix = '', cps = 55, instant = false } = {},
-): void {
-  const total = tokens.reduce((n, [, t]) => n + t.length, 0);
-  const render = (n: number) => {
-    let out = '',
-      left = n;
-    for (const [cls, text] of tokens) {
-      if (left <= 0) break;
-      const part = text.slice(0, left);
-      left -= part.length;
-      out += cls ? `<span class="${prefix}${cls}">${esc(part)}</span>` : esc(part);
-    }
-    el.innerHTML = `${out}<span class="cur"></span>`;
-  };
-  if (instant) {
-    render(total);
-    return;
-  }
-  const st = { n: 0 };
-  gsap.to(st, { n: total, duration: total / cps, ease: 'none', onUpdate: () => render(Math.round(st.n)) });
-}
 
 /** Wrap each word of a heading in a mask so it can slide up. Returns inner spans. */
 export function splitWords(el: HTMLElement): HTMLElement[] {

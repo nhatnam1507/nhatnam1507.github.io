@@ -106,18 +106,54 @@ export const WIRES = [
   ['w-ci-svc', 'ci', 'svc', 'deploy'],
 ] as const satisfies readonly (readonly [id: string, from: NodeId, to: NodeId, kind: WireKind])[];
 export type Wire = (typeof WIRES)[number];
+export type WireId = Wire[0];
 
-/** Caption for each build step while the system "deploys" on scroll. */
-export const STEPS = [
-  '$ make deploy',
-  '$ kubectl apply -f platform/',
-  '$ go build ./services/...',
-  '$ migrate up · kafka topics created',
-  '$ expose grpc · graphql · rest',
-  '$ idp up: okta · keycloak · google · microsoft',
-  '$ gh workflow run pipeline',
-  '$ curl /healthz → 200 · all green ✓',
-] as const;
+/** One leg of the request that scrolling sends through the diagram. */
+export interface Hop {
+  caption: string;
+  /** wires it travels, together; `back` goes against the wire's direction */
+  moves: readonly { wire: WireId; back?: true }[];
+  /** boxes and tools (`data-k` keys) that light up when it arrives */
+  boxes: readonly NodeId[];
+  tools: readonly string[];
+}
+
+/** Caption before the request starts. */
+export const IDLE_CAPTION = '$ curl /v1/engineers/nam';
+
+/** The request, end to end: get a token, call the API, and back with the response. */
+export const HOPS: readonly Hop[] = [
+  { caption: '→ POST /oauth/token', moves: [{ wire: 'w-client-idp' }], boxes: ['idp'], tools: ['idp:0'] },
+  { caption: '← JWT issued', moves: [{ wire: 'w-client-idp', back: true }], boxes: ['client'], tools: [] },
+  { caption: '→ GET /v1/engineers/nam', moves: [{ wire: 'w-client-api' }], boxes: ['api'], tools: ['api:2'] },
+  { caption: '→ verify JWT signature', moves: [{ wire: 'w-api-idp' }], boxes: ['idp'], tools: ['idp:0'] },
+  { caption: '← token verified ✓', moves: [{ wire: 'w-api-idp', back: true }], boxes: ['api'], tools: ['api:0'] },
+  {
+    caption: '→ gRPC · Go service on k8s',
+    moves: [{ wire: 'w-api-svc' }],
+    boxes: ['svc', 'plat'],
+    tools: ['svc:0', 'plat:0', 'plat:1'],
+  },
+  {
+    caption: '→ SELECT … · publish event',
+    moves: [{ wire: 'w-svc-data' }],
+    boxes: ['data'],
+    tools: ['data:0', 'data:2'],
+  },
+  {
+    caption: '← rows · trace exported',
+    moves: [{ wire: 'w-svc-data', back: true }, { wire: 'w-data-obs' }],
+    boxes: ['svc', 'obs'],
+    tools: ['svc:0', 'obs:0'],
+  },
+  { caption: '← gRPC response', moves: [{ wire: 'w-api-svc', back: true }], boxes: ['api'], tools: ['api:0', 'api:2'] },
+  {
+    caption: '← 200 OK · end to end ✓',
+    moves: [{ wire: 'w-client-api', back: true }],
+    boxes: ['client'],
+    tools: [],
+  },
+];
 
 export interface Tool {
   name: string;

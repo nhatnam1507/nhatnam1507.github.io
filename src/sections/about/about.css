@@ -73,7 +73,7 @@
 .dash-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .panel {
@@ -189,7 +189,7 @@
   min-height: 132px;
   font-family: var(--mono);
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.5;
   color: #c3cad4;
   white-space: pre-wrap;
 }
@@ -326,7 +326,7 @@
   grid-template-columns: 48px minmax(0, 1fr) minmax(120px, 42%);
   align-items: center;
   gap: 12px;
-  height: 25px;
+  height: 23px;
   color: #c3cad4;
 }
 .htop-head {
@@ -399,6 +399,7 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: 144px;
 }
 .ch-grid {
   stroke: rgba(255, 255, 255, 0.06);
@@ -407,7 +408,7 @@
 .ch-tick {
   fill: var(--dim);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 10px;
 }
 .ch-line {
   fill: none;
@@ -431,7 +432,7 @@
 .ch-note text {
   fill: var(--muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
 }
 .chart-legend {
   display: flex;
@@ -497,7 +498,7 @@
 
 /* logs */
 .logs {
-  height: 148px;
+  height: 116px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -568,6 +569,12 @@
 }
 
 @media (max-width: 899px) {
+  .chart {
+    max-height: none;
+  }
+  .logs {
+    height: 148px;
+  }
   .about {
     padding: 100px 0 60px;
   }

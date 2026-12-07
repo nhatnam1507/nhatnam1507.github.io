@@ -12,27 +12,19 @@ function context() {
 }
 
 describe('about slis', () => {
-  it('derives the AWS and role tiles from the profile', () => {
+  it('derives the hats and role tiles from the profile', () => {
     const ctx = context();
     const tiles = slis(ctx);
     expect(tiles).toHaveLength(4);
-    expect(tiles[2]).toMatchObject({ to: 1, suffix: '×', label: 'AWS certified' });
+    expect(tiles[0]).toMatchObject({ to: 2, label: 'hats worn', note: 'backend · cloud' });
     expect(tiles[3]).toMatchObject({ to: ctx.stats.roles, label: 'roles shipped' });
     expect(tiles[3]?.note).toBe(`${ctx.stats.employers} companies`);
   });
 
-  it('counts only Amazon-issued certificates', () => {
-    const ctx = context();
-    ctx.profile.certificates.push({ ...ctx.profile.certificates[0], issuer: 'Other Org', id: 'X' });
-    expect(slis(ctx)[2]?.to).toBe(1);
-    ctx.profile.certificates.push({ ...ctx.profile.certificates[0], issuer: 'Amazon Web Services', id: 'Y' });
-    expect(slis(ctx)[2]?.to).toBe(2);
-  });
-
   it('keeps the static tiles stable', () => {
     const tiles = slis(context());
-    expect(tiles[0]).toMatchObject({ to: 90, suffix: '%' });
-    expect(tiles[1]).toMatchObject({ prefix: '+', to: 20, suffix: '%' });
+    expect(tiles[1]).toMatchObject({ to: 4, suffix: '+', label: 'industries' });
+    expect(tiles[2]).toMatchObject({ to: 0, label: 'friday deploys' });
   });
 });
 

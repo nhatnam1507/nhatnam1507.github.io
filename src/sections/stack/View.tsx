@@ -3,7 +3,7 @@
 import { Fragment, type ReactNode } from 'react';
 import type { PageContext } from '@/shell/contract';
 import { Kicker, cssVars } from '@/shared/ui';
-import { BOXES, BOX_ORDER, STAGES, type BoxId, type ToolDef } from './content';
+import { BOXES, BOX_ORDER, IDLE_CAPTION, STAGES, type BoxId, type ToolDef } from './content';
 
 const cells = (n: number): ReactNode[] => Array.from({ length: n }, (_, i) => <i key={i} />);
 
@@ -130,7 +130,7 @@ export function StackView({ ctx }: { ctx: PageContext }) {
               </span>
             </div>
             <div className="arch-step">
-              <span className="js-arch-step">$ make deploy</span>
+              <span className="js-arch-step">{IDLE_CAPTION}</span>
             </div>
           </div>
         </header>
