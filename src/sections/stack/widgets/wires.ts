@@ -1,11 +1,13 @@
 // SVG wires between diagram boxes, re-measured on layout changes, with
 // packets riding them via <animateMotion>. Negative `begin` offsets mean
-// every packet is already in flight (none parks at the SVG origin).
+// every packet is already in flight (none parks at the SVG origin). On top,
+// "couriers" are the larger packets of the scroll-driven request.
 import { $req, $$ } from '@/shared/dom';
 import { isDesktop } from '@/shared/env';
 import type { NodeId, WireKind } from '../content';
 
 const PACKETS_PER_WIRE = 3;
+const COURIERS = 2;
 
 /** A box measured relative to the board: left, top, right, bottom. */
 export interface Rect {
@@ -37,15 +39,28 @@ export function route(A: Rect, B: Rect): string {
   return `M ${A.r} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${B.l} ${y2}`;
 }
 
-export function createWires(board: HTMLElement, svg: SVGSVGElement, wires: readonly WireDef[]) {
+export interface Wires {
+  /** (re)measure the boxes and route every wire */
+  layout(): void;
+  /** the request's packets, hidden until `is-on` (call after the first layout) */
+  couriers(): SVGGElement[];
+  /** the point `t` (0‥1) of the way along a wire */
+  pointAt(id: string, t: number): { x: number; y: number };
+  play(): void;
+  pause(): void;
+}
+
+export function createWires(board: HTMLElement, svg: SVGSVGElement, wires: readonly WireDef[]): Wires {
   const boxEl = (id: NodeId) => $req(`[data-box="${id}"]`, board);
+  /** routed wires with their measured length */
+  const routed = new Map<string, { path: SVGPathElement; length: number }>();
   let built = false;
 
   const build = () => {
     svg.innerHTML = `
       <path class="wire-drop js-drops" d=""/>
       ${wires.map(([id, , , kind]) => `<path id="${id}" class="wire wire-${kind}" pathLength="1" d=""/>`).join('')}
-      <g class="packets js-packets">
+      <g class="packets">
         ${wires
           .flatMap(([id, , , kind]) =>
             Array.from(
@@ -59,7 +74,8 @@ export function createWires(board: HTMLElement, svg: SVGSVGElement, wires: reado
             ),
           )
           .join('')}
-      </g>`;
+      </g>
+      ${'<g class="courier"><circle r="13"/><circle r="6"/></g>'.repeat(COURIERS)}`;
     svg.pauseAnimations();
     built = true;
   };
@@ -80,7 +96,9 @@ export function createWires(board: HTMLElement, svg: SVGSVGElement, wires: reado
     };
     svg.setAttribute('viewBox', `0 0 ${board.offsetWidth} ${board.offsetHeight}`);
     wires.forEach(([id, from, to]) => {
-      $req(`#${id}`, svg).setAttribute('d', route(rect(boxEl(from)), rect(boxEl(to))));
+      const path = $req<SVGPathElement>(`#${id}`, svg);
+      path.setAttribute('d', route(rect(boxEl(from)), rect(boxEl(to))));
+      routed.set(id, { path, length: path.getTotalLength() });
     });
     // "runs on" drops from each box above the platform band
     const P = rect(boxEl('plat'));
@@ -98,8 +116,12 @@ export function createWires(board: HTMLElement, svg: SVGSVGElement, wires: reado
 
   return {
     layout,
-    byKind: (kind: WireKind) => $$<SVGPathElement>(`.wire-${kind}`, svg),
-    packets: () => $req<SVGGElement>('.js-packets', svg),
+    couriers: () => $$<SVGGElement>('.courier', svg),
+    pointAt(id, t) {
+      const wire = routed.get(id);
+      if (!wire) throw new Error(`Wire "${id}" is not laid out`);
+      return wire.path.getPointAtLength(t * wire.length);
+    },
     play: () => svg.unpauseAnimations(),
     pause: () => svg.pauseAnimations(),
   };

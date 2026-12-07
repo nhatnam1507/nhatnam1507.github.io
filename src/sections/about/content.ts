@@ -5,27 +5,24 @@ import type { Token } from '@/shared/text';
 
 /** One headline SLI tile; `to` is the number the tile counts up to. */
 export interface Sli {
-  prefix?: string;
   to: number;
   suffix?: string;
   label: string;
   note: string;
 }
 
-/** Headline SLIs across the top of the dashboard. */
+/**
+ * Headline tiles across the top of the dashboard: the career and the person at
+ * a glance. Results of a single job belong in the experience section.
+ */
 export const slis = ({ profile, stats }: Pick<PageContext, 'profile' | 'stats'>): Sli[] => [
-  { to: 90, suffix: '%', label: 'test coverage', note: 'go test · testify' },
-  { prefix: '+', to: 20, suffix: '%', label: 'SCADA throughput', note: 'C++ thread pool' },
-  {
-    to: profile.certificates.filter((c) => c.issuer.startsWith('Amazon')).length,
-    suffix: '×',
-    label: 'AWS certified',
-    note: 'SAA · CCP',
-  },
+  { to: profile.tagline.split(' · ').length, label: 'hats worn', note: profile.tagline.toLowerCase() },
+  { to: 4, suffix: '+', label: 'industries', note: 'from energy to finance' },
+  { to: 0, label: 'friday deploys', note: 'on principle' },
   { to: stats.roles, label: 'roles shipped', note: `${stats.employers} companies` },
 ];
 
-/** The typed README: `[cssClassSuffix, text]` pairs (empty class = plain text). */
+/** The README panel: `[cssClassSuffix, text]` pairs (empty class = plain text). */
 export const readmeTokens = ({ stats }: Pick<PageContext, 'stats'>): Token[] => [
   ['h', '# nam.nguyen\n'],
   ['m', 'backend · cloud · devops @ hanoi\n'],

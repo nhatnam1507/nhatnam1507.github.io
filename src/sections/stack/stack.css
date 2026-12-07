@@ -99,8 +99,6 @@
 .wire {
   fill: none;
   stroke-width: 1.6;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
 }
 .wire-flow {
   stroke: rgba(90, 169, 255, 0.55);
@@ -111,7 +109,6 @@
 .wire-telemetry {
   stroke: rgba(255, 189, 107, 0.55);
   stroke-dasharray: 0.018 0.014;
-  stroke-dashoffset: 0;
 }
 .wire-drop {
   fill: none;
@@ -143,6 +140,32 @@
   color: #ff7ac6;
 }
 
+/* the scroll-driven request: its packet, the wire it rides, the boxes it reaches */
+.packets {
+  transition: opacity 0.3s;
+}
+.is-tracing .packets {
+  opacity: 0.3;
+}
+.wire.is-hot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.courier {
+  visibility: hidden;
+}
+.courier.is-on {
+  visibility: visible;
+}
+.courier circle:first-child {
+  fill: rgba(46, 242, 176, 0.28);
+}
+.courier circle:last-child {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
 .ab {
   position: relative;
   z-index: 1;
@@ -151,6 +174,9 @@
   border: 1px solid var(--line-2);
   border-radius: 12px;
   background: rgba(9, 11, 15, 0.94);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 .ab-ci {
   grid-area: ci;
@@ -275,6 +301,21 @@
 .an-explore::before {
   background: transparent;
   border: 1px dashed var(--muted);
+}
+.ab.is-hit {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 44px -6px rgba(46, 242, 176, 0.55);
+}
+.an.is-hit {
+  color: #03140e;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.an.is-hit::before {
+  background: #03140e;
+  box-shadow: none;
 }
 .an:hover,
 .an:focus-visible {

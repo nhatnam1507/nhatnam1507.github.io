@@ -4,11 +4,12 @@
 import type { Page } from '@playwright/test';
 import { MEDIA, NAV_HEIGHT } from '@/shared/env';
 import { pad2 } from '@/shared/dom';
+import { HOPS, IDLE_CAPTION } from '@/sections/stack/content';
 import type { SectionId } from '@/shell/contract';
 import { expect, expectedNavLinks, expectedSections, openPortfolio, test, waitForBoot } from './support';
 
 /** The sections that pin on desktop (with reduced motion only the experience timeline pins). */
-const PINNED = ['about', 'experience', 'stack'] as const satisfies readonly SectionId[];
+const PINNED = ['experience', 'stack'] as const satisfies readonly SectionId[];
 const PINNED_REDUCED = ['experience'] as const satisfies readonly SectionId[];
 
 const isDesktop = (page: Page): Promise<boolean> => page.evaluate((query) => matchMedia(query).matches, MEDIA.desktop);
@@ -128,4 +129,56 @@ test('reduced motion is honoured by the project setup', async ({ page }, testInf
   await page.goto('/');
   const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   expect(reduced).toBe(testInfo.project.name === 'reduced-motion');
+});
+
+const opacities = (page: Page, selector: string): Promise<string[]> =>
+  page.locator(selector).evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
+
+/** Jump a section's top edge to the top of the screen (its pin start, when pinned). */
+const scrollToSection = (page: Page, id: SectionId, extra = 0): Promise<void> =>
+  page.evaluate(
+    ([sectionId, px]) => {
+      const section = document.getElementById(sectionId);
+      const range = section?.closest('.pin-spacer') ?? section;
+      scrollTo({ top: (range?.getBoundingClientRect().top ?? 0) + scrollY + px, behavior: 'instant' });
+    },
+    [id, extra] as const,
+  );
+
+test('about and stack are complete before any scrolling inside them', async ({ page }) => {
+  await openPortfolio(page);
+  // Read from the top of the page, so nothing has had a chance to animate in.
+  for (const selector of ['#about .panel', '#stack .ab']) {
+    const values = await opacities(page, selector);
+    expect(values.length, selector).toBeGreaterThan(0);
+    expect(new Set(values), selector).toEqual(new Set(['1']));
+  }
+  await expect(page.locator('#about .readme')).toContainText('debugs with logs, not vibes');
+});
+
+test('scrolling through the stack plays a request, and scrolling back rewinds it', async ({ page }) => {
+  await openPortfolio(page);
+  const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const lit = page.locator('#stack .ab.is-hit');
+  const caption = page.locator('#stack .js-arch-step');
+
+  if (reduced || !(await isDesktop(page))) {
+    await expect(caption).toHaveText(HOPS.at(-1)?.caption ?? ''); // no pin: the finished request
+    return;
+  }
+  const screen = page.viewportSize()?.height ?? 0;
+  await scrollToSection(page, 'stack');
+  await expect(caption).toHaveText(IDLE_CAPTION);
+  await expect(lit).toHaveCount(0);
+
+  await scrollToSection(page, 'stack', screen); // halfway through the pin
+  await expect(caption).not.toHaveText(IDLE_CAPTION);
+  await expect(lit).not.toHaveCount(0);
+
+  await scrollToSection(page, 'stack', screen * 2);
+  await expect(caption).toHaveText(HOPS.at(-1)?.caption ?? '');
+
+  await scrollToSection(page, 'stack');
+  await expect(caption).toHaveText(IDLE_CAPTION);
+  await expect(lit).toHaveCount(0);
 });

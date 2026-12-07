@@ -1,7 +1,7 @@
 // "bugs vs coffee" line chart (SVG). The View renders the geometry from
 // `chartModel`; lines are drawn by animating stroke-dashoffset 1 → 0 (they
 // use pathLength="1"). No library imports: safe to use from the Server View.
-import { $$, $req } from '@/shared/dom';
+import { $$ } from '@/shared/dom';
 import type { Day } from '../content';
 
 const W = 320,
@@ -42,7 +42,5 @@ export function chartModel({ startHour, coffee, bugs, note }: Day): ChartModel {
   };
 }
 
-/** The animatable parts of the rendered chart. */
-export function chartParts(svg: SVGSVGElement): { lines: SVGPathElement[]; note: SVGGElement } {
-  return { lines: $$<SVGPathElement>('.ch-line', svg), note: $req<SVGGElement>('.ch-note', svg) };
-}
+/** The animatable lines of the rendered chart. */
+export const chartLines = (svg: SVGSVGElement): SVGPathElement[] => $$<SVGPathElement>('.ch-line', svg);

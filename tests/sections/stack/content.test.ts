@@ -8,9 +8,9 @@ import { StackView } from '@/sections/stack/View';
 import {
   BOXES,
   BOX_ORDER,
+  IDLE_CAPTION,
   LEVELS,
   STAGES,
-  STEPS,
   WIRES,
   toolAt,
   type BoxId,
@@ -69,17 +69,6 @@ describe('toolAt', () => {
   });
 });
 
-describe('STEPS', () => {
-  test('is a non-empty list of shell captions', () => {
-    expect(STEPS.length).toBeGreaterThan(1);
-    expect(STEPS.every((s) => s.startsWith('$ '))).toBe(true);
-  });
-
-  test('starts with the initial caption the View renders', () => {
-    expect(markup).toContain(`<span class="js-arch-step">${STEPS[0]}</span>`);
-  });
-});
-
 describe('WIRES', () => {
   const nodeIds: readonly NodeId[] = [...(Object.keys(BOXES) as BoxId[]), 'ci', 'client'];
 
@@ -104,12 +93,16 @@ describe('WIRES', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  test('every kind has a wire, so each build-up tween has something to draw', () => {
+  test('every kind has a wire', () => {
     expect(new Set(WIRES.map(([, , , kind]) => kind))).toEqual(new Set(['flow', 'auth', 'telemetry', 'deploy']));
   });
 });
 
 describe('StackView', () => {
+  test('renders the caption shown before the request starts', () => {
+    expect(markup).toContain(`<span class="js-arch-step">${IDLE_CAPTION}</span>`);
+  });
+
   test('renders the kicker number from the page index', () => {
     expect(markup).toContain('<span>03</span> // stack');
   });

@@ -69,19 +69,18 @@ export function whileVisible(section: HTMLElement, { onShow, onHide }: Visibilit
 
 /**
  * Scale `el` (via its `--fit` custom property) so it fits one screen below the
- * nav on desktop. Optionally top-align `section` when scaled down, because the
- * scale origin is the top edge. Returns the fit function to re-run on refresh.
+ * nav on desktop, but never below `min` (a taller element just scrolls). A
+ * transform doesn't shrink the layout box, so a negative margin takes up the
+ * slack. Returns the fit function to re-run on refresh.
  */
 export function fitToViewport(
   el: HTMLElement,
-  { reserve = 28, section = null }: { reserve?: number; section?: HTMLElement | null } = {},
+  { reserve = 28, min = 0 }: { reserve?: number; min?: number } = {},
 ): () => void {
   return () => {
-    el.style.setProperty('--fit', '1');
-    if (section) section.style.alignItems = '';
-    if (!isDesktop()) return;
-    const scale = Math.min(1, (innerHeight - NAV_HEIGHT - reserve) / el.offsetHeight);
+    const height = el.offsetHeight;
+    const scale = isDesktop() ? Math.min(1, Math.max(min, (innerHeight - NAV_HEIGHT - reserve) / height)) : 1;
     el.style.setProperty('--fit', scale.toFixed(3));
-    if (section && scale < 1) section.style.alignItems = 'flex-start';
+    el.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * height)}px` : '';
   };
 }

@@ -1,19 +1,19 @@
 // 01 // about: Nam rendered as a monitored production service (a dashboard of
 // panels). Pure markup; the behaviour animates it and fills the live bits
 // (clock, uptime, logs, canvas) that cannot be known at build time.
+import { Fragment } from 'react';
 import type { PageContext } from '@/shell/contract';
 import { Kicker } from '@/shared/ui';
-import { DAY, PROCESSES, slis, type Sli } from './content';
+import { DAY, PROCESSES, readmeTokens, slis, type Sli } from './content';
 import { chartModel } from './widgets/chart';
 import { sparklinePaths } from './widgets/sparkline';
 
-function SliTile({ prefix, to, suffix, label, note }: Sli) {
+function SliTile({ to, suffix, label, note }: Sli) {
   return (
     <div className="sli">
       <b>
-        {prefix ? <small>{prefix}</small> : null}
         <span className="js-sli" data-to={to}>
-          0
+          {to}
         </span>
         {suffix ? <small>{suffix}</small> : null}
       </b>
@@ -109,7 +109,18 @@ export function AboutView({ ctx }: { ctx: PageContext }) {
 
           <article className="panel p-readme">
             <h3 className="panel-h">README.md</h3>
-            <pre className="readme js-readme"></pre>
+            <pre className="readme">
+              {readmeTokens(ctx).map(([cls, text], i) =>
+                cls ? (
+                  <span key={i} className={`rd-${cls}`}>
+                    {text}
+                  </span>
+                ) : (
+                  <Fragment key={i}>{text}</Fragment>
+                ),
+              )}
+              <span className="cur"></span>
+            </pre>
           </article>
 
           <article className="panel p-uptime">
