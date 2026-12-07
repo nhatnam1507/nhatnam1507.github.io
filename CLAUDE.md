@@ -127,6 +127,8 @@ Sections never call gsap from a React `useEffect`, and never reach into shell DO
 - **Editing `profile.ts`:**
   - Experience entries must be **newest first**.
   - Dates are `"Mon YYYY"` or `"Present"`.
+  - Every role's `tags` must include the programming languages used, alongside the tools (max 8 tags). Confirm them with Nam; never guess.
+  - Every role's `bullets` follow `[action] with [tech stack], [result] and [achievement]`, e.g. "Developed Go parsers to decode IoT byte-stream data, improving processing accuracy and scalability." Never invent results or metrics.
   - `careerStart` (ISO date) must fall in the earliest role's month.
   - `label`, `highlight` and `impact` are portfolio-only fields (timeline label, one-line story, headline metric) that the PDF ignores.
 - **`profile-rules.ts` rejects unknown keys on purpose.** A typo like `bulets` is an error, not silently dropped content. If you add a field to the profile, add it to `domain/types.ts`, to the allowed list in `profile-rules.ts`, and to the tests.
