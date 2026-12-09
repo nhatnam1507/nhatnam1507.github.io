@@ -112,22 +112,23 @@ The rules in `src/domain/profile-rules.ts` catch:
 - a malformed email or profile link
 - limits that would break the layout (badge ≤ 4 chars, ≤ 8 tags, …)
 
-Errors are annotated on the offending line in the PR diff. If the CV grows past 2 pages, the build warns but doesn't fail.
+Errors are annotated on the offending line in the PR diff. The CV has no page limit: the PDF runs as long as its content.
 
 ## CI/CD
 
 | workflow | runs on | does |
 |---|---|---|
-| `.github/workflows/ci.yml` | every pull request | validate CV → format → lint (zero warnings) → typecheck → unit tests → build → render PDF (`cv-preview`) → e2e |
+| `.github/workflows/ci.yml` | every pull request | validate CV → format → lint (zero warnings, dependency rule) → typecheck → unit tests (incl. dependency-rule coverage) → build → render PDF (`cv-preview`) → e2e |
 | `.github/workflows/deploy.yml` | push to `main`, weekly, and manual | same checks → fresh PDF → publish `out/` to GitHub Pages |
 
 Each check is its own step, so a red step names the failure. Both workflows use the shared setup in `.github/actions/setup` (Node 22, `npm ci`, and the runner's Chrome for the PDF and e2e). The weekly deploy keeps build-time dates ("years of experience", "Present" roles) current.
 
 **One-time repository settings:**
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** The Deploy workflow publishes the site, including the freshly built PDF.
-2. **Settings → Rules → Rulesets → New branch ruleset** targeting `main`:
-   - enable *Require a pull request before merging*
-   - enable *Require status checks to pass*, and add **CV & site checks**
+2. **Settings → Branches → Branch protection rule** for `main` (already in place):
+   - *Require a pull request before merging*, with 0 required approvals
+   - *Require status checks to pass before merging*, with **CV & site checks**
+   - *Do not allow bypassing the above settings*, so admins are included
 
    Without this, CI still reports on PRs but can't block a merge.
 
