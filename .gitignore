@@ -11,3 +11,6 @@ playwright-report/
 
 # agent worktrees (local only)
 .claude/worktrees/
+
+# local-only docs (never committed)
+/docs/
