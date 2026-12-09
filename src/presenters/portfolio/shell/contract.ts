@@ -2,7 +2,7 @@
 // depends on (dependency inversion). A block is either a numbered `section`
 // (in the nav, HUD and 3D scene sequence) or a decorative `strip`.
 //
-// A block is split in two (see docs/nextjs-migration/PLAN.md, D3):
+// A block is split in two:
 //   - its definition (`sections/<name>/index.ts`): metadata + a View, which is
 //     a Server Component rendered at build time (markup only, ships no JS);
 //   - its behaviour (`sections/<name>/behaviour.ts`): the imperative mount /

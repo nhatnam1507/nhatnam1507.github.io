@@ -7,7 +7,7 @@ test('/cv.html loads without the portfolio chrome and reaches body.is-ready', as
   const response = await page.goto('/cv.html');
   expect(response?.status()).toBe(200);
   await expect(page.locator('#cv')).toBeAttached();
-  // The print layout must not load the portfolio's chrome or WebGL canvas (PLAN.md D7).
+  // The print layout must not load the portfolio's chrome or WebGL canvas: the two routes are separate root layouts.
   await expect(page.locator('#webgl, .nav, #boot')).toHaveCount(0);
 
   // scripts/build-pdf.ts waits for this signal (fonts loaded) before printing.

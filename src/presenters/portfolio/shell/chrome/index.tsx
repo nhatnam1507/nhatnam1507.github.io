@@ -1,6 +1,7 @@
 // The fixed page chrome around the sections.
 // Server Components throughout: ids and classes are the hooks the shell
-// services select, so keep them. Stateless on purpose (PLAN.md §7 rule 2).
+// services select, so keep them. Stateless on purpose: ScrollTrigger re-parents pinned
+// sections into .pin-spacer, and a re-render would fight it.
 import type { ReactNode } from 'react';
 import type { SectionMeta } from '../contract';
 import { Backdrop } from './Backdrop';

@@ -34,7 +34,7 @@ jobs:
         id: format
         run: npm run format:check
 
-      - name: Lint (ESLint, zero warnings)
+      - name: Lint (ESLint, zero warnings, dependency rule)
         id: lint
         run: npm run lint
 
@@ -42,7 +42,7 @@ jobs:
         id: typecheck
         run: npm run typecheck
 
-      - name: Unit tests (Vitest)
+      - name: Unit tests (Vitest, incl. dependency-rule coverage)
         id: unit
         run: npm test
 
