@@ -1,137 +1,154 @@
 # nhatnam1507.github.io
 
-Personal portfolio of **Nam Nguyen Nhat**: a scrollytelling site with a Three.js particle scene, plus a printable CV that exports to PDF.
+[![CI](https://github.com/nhatnam1507/nhatnam1507.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/nhatnam1507/nhatnam1507.github.io/actions/workflows/ci.yml)
+[![Deploy](https://github.com/nhatnam1507/nhatnam1507.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/nhatnam1507/nhatnam1507.github.io/actions/workflows/deploy.yml)
 
-It is a **Next.js** (App Router) app in **TypeScript**, built as a static export and hosted on GitHub Pages. Animations use GSAP/ScrollTrigger and Lenis; the fonts are self-hosted Geist.
+The personal portfolio of **Nam Nguyen Nhat**: a scrollytelling site with a Three.js particle scene, plus a printable A4 CV that is rendered to PDF.
+
+**Live:** [nhatnam1507.github.io](https://nhatnam1507.github.io) · **CV:** [/cv](https://nhatnam1507.github.io/cv) · **PDF:** [Nam_Nguyen_Nhat_CV.pdf](https://nhatnam1507.github.io/assets/cv/Nam_Nguyen_Nhat_CV.pdf)
+
+| Layer     | Tools                                                                         |
+| --------- | ----------------------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router, static export), React 19, TypeScript (strict)         |
+| Motion    | GSAP + ScrollTrigger, Lenis smooth scroll, Three.js particle scene            |
+| Quality   | ESLint (zero warnings), Prettier, Vitest, Playwright                          |
+| Hosting   | GitHub Pages, deployed by GitHub Actions. There is no server runtime.         |
+
+## Quick start
+
+```sh
+npm install                       # first time
+npx playwright install chromium   # first time, for the PDF and e2e (or set CHROMIUM_PATH)
+
+npm run dev      # http://localhost:3000
+npm run check    # everything CI runs: validate CV, format, lint, typecheck, unit tests, build
+npm run e2e      # Playwright smoke tests against out/ (after npm run build)
+npm run pdf      # local PDF preview (after npm run build)
+npm start        # serve the static export on http://localhost:8080
+```
 
 ## Architecture
 
-The code follows Uncle Bob's **Clean Architecture** on Next.js. **Use cases** load the CV through a gateway and hand their result to a presenter, through ports the use cases own. **Source dependencies point inward** (`app → presenters / gateways → usecases → domain`), while **control flows outward** (route → use case → gateway → domain rules → presenter).
+The code follows Uncle Bob's **Clean Architecture**. Use cases own small ports. A gateway supplies the CV and a presenter renders the result, and the routes wire them together.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/architecture.dark.svg">
+  <img alt="Source dependencies: app routes wire presenters and gateways into use cases; presenters and gateways import use-case ports as types only; use cases import the domain; the domain imports nothing." src=".github/assets/diagrams/architecture.light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/control-flow.dark.svg">
+  <img alt="Control flow at build time: next build renders the route, the route calls viewPortfolio, which loads the profile, applies domain rules and hands PortfolioView to presentPortfolio." src=".github/assets/diagrams/control-flow.light.svg">
+</picture>
+
+- **Ports are function types.** `LoadProfile` and `Present<Output, R>` live in `src/usecases/ports.ts`. There are no classes and no DI container. `Present` is generic in `R`, so the same use case can return JSX, a CLI exit code, or plain data in tests.
+- **The rule is enforced.** `npm run lint` rejects any import that points the wrong way, and `tests/architecture/` proves that every folder is covered.
+- **Swap the data source** by changing only `src/gateways/load-profile.ts`, for example to fetch from an API. **Swap the presentation** by passing a different `present` function from the route.
+
+### Where things live
 
 ```
-public/                    static files: fonts, the CV PDF (local copy), .nojekyll
 src/
-  app/                     CONTROLLERS: thin Next.js routes, and the composition root
-    (portfolio)/           root layout + page: viewPortfolio({ loadProfile, present: presentPortfolio }, now)
-    (print)/cv/            root layout + page: viewCv({ loadProfile, present: presentCv })
-    icon.svg               the favicon, linked on both pages
-  usecases/                INTERACTORS + PORTS: import only domain/
-    ports.ts               LoadProfile, Present<Output, R> (function types)
-    view-portfolio.ts      viewPortfolio → PortfolioView { profile, roles, stats, now }
-    view-cv.ts             viewCv → CvView { profile }
-    validate-cv.ts         validateCv → CvValidation { profile, errors }
-  gateways/                OUTBOUND: where the CV comes from
-    profile-data.ts        the CV data you edit: single source for the site and the PDF
-    load-profile.ts        loadProfile: LoadProfile (the one place to change for an API)
-  presenters/              OUTBOUND: the UI, grouped by feature
-    portfolio/
-      present-portfolio.tsx  presentPortfolio: JSON-LD, chrome, sections, client runtime
-      portfolio.css        CSS entry: the ordered @import list (shared → shell → sections)
-      shell/               application shell
-        contract.ts        the block interface every section implements (PageContext extends PortfolioView)
-        registry.ts        ordered list of blocks = the page (nav, HUD, scene all derive from it)
-        behaviours.ts      id → behaviour (client half of each block)
-        runtime.tsx        the client orchestrator: mounts behaviours in registry order
-        SectionFrame.tsx   <section id class data-label> wrapper
-        chrome/            Nav, Hud, Boot, Curtain, Cursor, Backdrop, Footer, Toast (+ CSS)
-        services/          boot, smooth scroll, nav jumps, tracker, reveals, cursor, export, toast
-        scene/             Three.js scene: scene.ts (renderer), shapes.ts, shaders.ts
-      sections/<name>/     one folder per feature
-        index.ts           defineSection({ id, kind, label, shape, View })
-        View.tsx           markup: a Server Component rendered at build time (ships no JS)
-        behaviour.ts       defineBehaviour({ mount, onReady }): the animation code
-        <name>.css         the section's styles
-        content.ts, widgets/  section copy/config and one module per live widget (optional)
-    cv/                    present-cv.tsx, CvSheet (server), CvToolbar (the only client island), cv.css
-    shared/                UI kernel
-      lib.ts               the only importer of gsap / ScrollTrigger / Lenis
-      dom.ts env.ts motion.ts text.ts time.ts random.ts abort.ts site.ts metadata.ts
-      ui.tsx               JSX partials: Kicker, Icon, ExportButton, cssVars
-      styles/              tokens + reset (base.css), UI primitives (ui.css), fonts
-  domain/                  ENTITIES: pure types and rules, import nothing
-    types.ts               the CV's types (Profile, Experience, Role, …)
-    career.ts              months, tenure, roles, stats, rolesUsing
-    profile-rules.ts       validation rules for the CV (CI gate)
-tests/                     Vitest: domain, use cases, presenters, and the dependency rule (tests/architecture)
-e2e/                       Playwright smoke tests against the static export
-scripts/                   validate-profile.ts (controller + CLI presenter for validateCv), build-pdf.ts
-.github/                   CI (pull requests) and Deploy (main → GitHub Pages) workflows
+  app/          routes + composition root  ·  (portfolio) and (print)/cv are separate root layouts
+  usecases/     viewPortfolio · viewCv · validateCv · ports.ts
+  domain/       types, career rules, profile validation (imports nothing)
+  gateways/     profile-data.ts  ← the CV you edit  ·  load-profile.ts
+  presenters/
+    shared/     UI kernel: motion helpers, text effects, JSX partials, base CSS
+    portfolio/  shell/ (registry, runtime, chrome, services, scene/)  ·  sections/<name>/
+    cv/         the printable A4 sheet
+scripts/        validate-profile.ts (CI gate) · build-pdf.ts
+tests/  e2e/    Vitest unit + architecture tests · Playwright smoke tests
 ```
 
-### Why it is shaped this way
+## How the page is built
 
-- **Use cases own the ports.** `LoadProfile` and `Present<Output, R>` are plain function types in `usecases/ports.ts`. The gateway and the presenters are plain functions that implement them, and the routes pass them in. No classes, no DI container. `Present` is generic in `R`, so a use case returns JSX, a CLI exit code or raw data in tests without importing React.
-- **Thin routes.** Each `page.tsx` is a one-line controller that calls its use case. The site is a static export, so `now` is build time.
-- **The dependency rule is enforced.** `npm run lint` rejects every forbidden import, whether it is written with `@/` or as a relative path, and `tests/architecture/dependency-rule.test.ts` proves every cell on each CI run. `client-only` makes the build fail if gsap or Three.js reach a Server Component.
+<table>
+  <tr>
+    <td valign="top" width="30%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/page-order.dark.svg">
+        <img alt="Page order from registry.ts: 01 hero, 02 about, 03 experience, 04 stack, the marquee strip, 05 credentials, 06 contact." src=".github/assets/diagrams/page-order.light.svg">
+      </picture>
+    </td>
+    <td valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/registry-derives.dark.svg">
+        <img alt="registry.ts feeds nav links and numbers, the HUD label, kicker numbers, the 3D shape sequence and mount order, which together make the portfolio page." src=".github/assets/diagrams/registry-derives.light.svg">
+      </picture>
+    </td>
+  </tr>
+</table>
 
-  | from ↓ / to → | domain | usecases | gateways | presenters | app |
-  |---|---|---|---|---|---|
-  | **domain** | ✓ | ✗ | ✗ | ✗ | ✗ |
-  | **usecases** | ✓ | ✓ | ✗ | ✗ | ✗ |
-  | **gateways** | ✓ | type only | ✓ | ✗ | ✗ |
-  | **presenters** | ✓ | type only | ✗ | ✓ | ✗ |
-  | **app** | ✓ | ✓ | ✓ | ✓ | ✓ |
+Each section is one folder. Its markup is rendered at build time and ships no JavaScript. Only its behaviour runs in the browser.
 
-  Inside `presenters/`, `shared` depends on no feature, `portfolio` and `cv` never import each other, a section imports only `shell/contract` from the shell and nothing from other sections, and `present-portfolio.tsx` reaches sections only through the registry. `next` is imported only in `app/`, gsap and Lenis only in `presenters/shared/lib.ts`, `@gsap/react` only in `shell/runtime.tsx`, `three` only in `shell/scene/`, and React never in `domain/`, `usecases/` or `gateways/`.
-- **One folder per section.** Hero, about, experience, stack, marquee, credentials and contact each own their markup, behaviour and styles.
-- **Markup and motion are split.** A section's `View.tsx` is a Server Component: pure markup from the page context, rendered at build time, with no JavaScript shipped for it. Its `behaviour.ts` holds the imperative GSAP/ScrollTrigger code.
-- **The registry is the page.** `presenters/portfolio/shell/registry.ts` lists the blocks in order. Nav numbers, HUD labels and the 3D shape sequence are all derived from that list, so they can't drift apart. Mount order also follows it, which ScrollTrigger pins require.
-- **One orchestrator.** `PageRuntime` receives the use case's output and mounts every behaviour in registry order inside one `useGSAP` effect, and undoes everything on teardown (React StrictMode mounts twice in development).
-- **Open/closed.** To add a section, create `presenters/portfolio/sections/<name>/`, list it in `registry.ts` and `behaviours.ts`, and add its CSS to `presenters/portfolio/portfolio.css`. Nothing else needs to change, and the lint rules cover the new folder automatically.
-- **Type-checked wiring.** Section ids and 3D shape names are TypeScript unions, so a missing behaviour or an unknown shape fails the build instead of the page.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/section-anatomy.dark.svg">
+  <img alt="A section folder holds index.ts, View.tsx (a Server Component), behaviour.ts (client animation) and its CSS; the shell lists them in registry.ts, behaviours.ts and portfolio.css." src=".github/assets/diagrams/section-anatomy.light.svg">
+</picture>
 
-### Swap the data source
+**Adding a section** touches four places. The type checker flags a missed step and the lint rules cover the new folder automatically:
 
-To read the CV from an API instead of the embedded file, change only `loadProfile` in `src/gateways/load-profile.ts` so it fetches and returns a `Profile`. The use cases, the domain rules and the presenters stay as they are. To show the result differently, write another function that takes the use case's output (for example `PortfolioView`) and pass it as `present` from the route.
+1. Create `src/presenters/portfolio/sections/<name>/` with `index.ts`, `View.tsx`, `behaviour.ts` and `<name>.css`.
+2. Add its id to `SectionId` in `shell/contract.ts`, plus a new `ShapeName` if it needs a new 3D shape.
+3. List it in `shell/registry.ts` at its page position, and in `shell/behaviours.ts`.
+4. Import its CSS in `src/presenters/portfolio/portfolio.css`.
 
-## Working on it
+In the browser, a single orchestrator boots everything in a fixed order:
 
-```sh
-npm install        # first time (npx playwright install chromium for the PDF and e2e)
-npm run dev        # http://localhost:3000
-npm run check      # validate CV + format + lint + typecheck + unit tests + build (what CI runs)
-npm run e2e        # Playwright smoke tests against out/ (after npm run build)
-npm run pdf        # optional local preview of the PDF (after npm run build; CI builds the published one)
-npm start          # serve the static export on http://localhost:8080
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/runtime-boot.dark.svg">
+  <img alt="PageRuntime boot order: build ctx, create the 3D scene or null, start Lenis stopped, set up jumps and export; mount every block, then reveals, cursor and tracker; boot screen, onReady for every block, then start Lenis and refresh ScrollTrigger." src=".github/assets/diagrams/runtime-boot.light.svg">
+</picture>
 
 ## Updating the CV
 
-1. Edit `src/gateways/profile-data.ts`. It is the only place CV facts live, and both the site and the PDF read from it.
-2. Open a pull request. The **CI** workflow validates the file, runs the checks and renders the PDF. Download the `cv-preview` artifact from the run to review the exact PDF.
-3. Merge. The **Deploy** workflow rebuilds the PDF from the merged source and publishes the site. You don't commit a PDF by hand.
+`src/gateways/profile-data.ts` is the only place CV facts live. The site and the PDF both read from it.
 
-The rules in `src/domain/profile-rules.ts` catch:
-- unknown or misspelled fields (e.g. `bulets`)
-- missing or empty text
-- dates that aren't `Mon YYYY` / `Present`
-- an end before its start, or a date in the future
-- experience that isn't ordered newest first
-- duplicate timeline labels
-- a `careerStart` that doesn't match the earliest role
-- a malformed email or profile link
-- limits that would break the layout (badge ≤ 4 chars, ≤ 8 tags, …)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/cv-update.dark.svg">
+  <img alt="Updating the CV: open a PR editing profile-data.ts; CI validates and runs all checks, reports a red step or uploads a cv-preview PDF; merge to main; Deploy runs the checks, builds a fresh PDF and publishes out/ to GitHub Pages." src=".github/assets/diagrams/cv-update.light.svg">
+</picture>
 
-Errors are annotated on the offending line in the PR diff. The CV has no page limit: the PDF runs as long as its content.
+The validator (`src/domain/profile-rules.ts`) annotates errors on the offending line of the PR diff. It catches:
+
+| Category  | Rejected                                                                         |
+| --------- | -------------------------------------------------------------------------------- |
+| Shape     | Unknown or misspelled fields (`bulets`), missing or empty text                   |
+| Dates     | Not `Mon YYYY` / `Present`, an end before its start, a date in the future        |
+| Order     | Experience not newest first, `careerStart` outside the earliest role's month     |
+| Integrity | Duplicate timeline labels, a malformed email or profile link                     |
+| Layout    | Limits that would break the design (badge ≤ 4 chars, ≤ 8 tags, …)                |
+
+The CV has no page limit: the PDF runs as long as its content.
 
 ## CI/CD
 
-| workflow | runs on | does |
-|---|---|---|
-| `.github/workflows/ci.yml` | every pull request | validate CV → format → lint (zero warnings, dependency rule) → typecheck → unit tests (incl. dependency-rule coverage) → build → render PDF (`cv-preview`) → e2e |
-| `.github/workflows/deploy.yml` | push to `main`, weekly, and manual | same checks → fresh PDF → publish `out/` to GitHub Pages |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/diagrams/ci-pipeline.dark.svg">
+  <img alt="CV and site checks in order: validate CV, Prettier, ESLint with the dependency rule, typecheck, Vitest; static export; render the PDF (cv-preview) and Playwright e2e." src=".github/assets/diagrams/ci-pipeline.light.svg">
+</picture>
 
-Each check is its own step, so a red step names the failure. Both workflows use the shared setup in `.github/actions/setup` (Node 22, `npm ci`, and the runner's Chrome for the PDF and e2e). The weekly deploy keeps build-time dates ("years of experience", "Present" roles) current.
+| Workflow                       | Trigger                                | Result                                               |
+| ------------------------------ | -------------------------------------- | ---------------------------------------------------- |
+| `.github/workflows/ci.yml`     | Every pull request                     | The **CV & site checks** job (required to merge)     |
+| `.github/workflows/deploy.yml` | Push to `main`, every Monday, manually | Same checks, a fresh PDF, and `out/` on GitHub Pages |
 
-**One-time repository settings:**
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** The Deploy workflow publishes the site, including the freshly built PDF.
+The weekly deploy keeps build-time dates ("years of experience", "Present" roles) current. `public/assets/cv/` holds only a local copy of the PDF; the published one is always rebuilt.
+
+<details>
+<summary><b>One-time repository settings</b></summary>
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 2. **Settings → Branches → Branch protection rule** for `main` (already in place):
-   - *Require a pull request before merging*, with 0 required approvals
-   - *Require status checks to pass before merging*, with **CV & site checks**
-   - *Do not allow bypassing the above settings*, so admins are included
+   - *Require a pull request before merging*, with 0 required approvals.
+   - *Require status checks to pass before merging*, with **CV & site checks**.
+   - *Do not allow bypassing the above settings*, so admins are included.
 
-   Without this, CI still reports on PRs but can't block a merge.
+Without the branch rule, CI still reports on pull requests but cannot block a merge.
 
-## Deploying
+</details>
 
-Merging to `main` deploys automatically through `deploy.yml`, once Pages is set to the *GitHub Actions* source (see above). `public/assets/cv/Nam_Nguyen_Nhat_CV.pdf` in the repo is only a local copy; the published PDF is always rebuilt from `src/gateways/profile-data.ts`.
+## Diagrams
+
+The diagrams are compiled from typed JSON sources in [`.github/assets/diagrams/`](.github/assets/diagrams) with the Archify compiler from the `ak:diagram` skill. Edit a `.json` file, then run `.github/assets/diagrams/build.sh` to regenerate the light and dark SVGs.

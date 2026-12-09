@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Control flows outward",
+    "subtitle": "How the portfolio page is produced at build time (the CV page follows the same path).",
+    "description": "next build renders the route; the route calls viewPortfolio, which loads the profile through the gateway, applies domain rules and hands PortfolioView to the presenter."
+  },
+  "participants": [
+    { "id": "build", "label": "next build", "role": "client" },
+    { "id": "route", "label": "(portfolio)/page.tsx", "role": "gateway" },
+    { "id": "usecase", "label": "viewPortfolio", "role": "service" },
+    { "id": "gateway", "label": "loadProfile", "role": "database" },
+    { "id": "domain", "label": "domain rules", "role": "service" },
+    { "id": "presenter", "label": "presentPortfolio", "role": "service" }
+  ],
+  "messages": [
+    { "from": "build", "to": "route", "label": "render /", "kind": "sync-call" },
+    { "from": "route", "to": "usecase", "label": "viewPortfolio(deps, now)", "kind": "sync-call" },
+    { "from": "usecase", "to": "gateway", "label": "loadProfile()", "kind": "sync-call" },
+    { "from": "gateway", "to": "usecase", "label": "Profile", "kind": "return" },
+    { "from": "usecase", "to": "domain", "label": "toRoles, careerStats", "kind": "sync-call" },
+    { "from": "domain", "to": "usecase", "label": "roles, stats", "kind": "return" },
+    { "from": "usecase", "to": "presenter", "label": "present(PortfolioView)", "kind": "sync-call" },
+    { "from": "presenter", "to": "usecase", "label": "JSX", "kind": "return" },
+    { "from": "usecase", "to": "route", "label": "JSX", "kind": "return" },
+    { "from": "route", "to": "build", "label": "static HTML in out/", "kind": "return" }
+  ]
+}

@@ -1,0 +1,138 @@
+<svg class="ak-diagram-svg" viewBox="0 0 760.3 616" width="760.3" height="616" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CV &amp; site checks" data-diagram-type="dataflow" data-preset="classic" data-theme="dark" data-animation="none"><title>CV &amp; site checks</title><desc>CI steps in order: validate CV, format, lint, typecheck, unit tests, build, render PDF (uploaded as cv-preview), e2e smoke tests.</desc><defs><style>svg{--ak-bg:#090d16;--ak-surface:#0f172a;--ak-surface-border:#1e293b;--ak-text-primary:#f8fafc;--ak-text-secondary:#94a3b8;--ak-text-muted:#64748b;--ak-accent:#38bdf8;--ak-accent-light:#0369a1;--ak-node-bg:#0f172a;--ak-node-border:#334155;--ak-edge-stroke:#475569;--ak-edge-active:#38bdf8;--ak-badge-bg:#1e293b;--ak-font-sans:Arial, Helvetica, "Liberation Sans", sans-serif;--ak-font-mono:ui-monospace, monospace;font-family:var(--ak-font-sans);}
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak:diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style><marker id="ak-arrowhead-d3f8c6e8" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-d3f8c6e8" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-d3f8c6e8" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="760.3" height="616"/><rect class="ak-canvas-grid" x="0" y="0" width="760.3" height="616" fill="url(#ak-grid-d3f8c6e8)"/><g class="ak-header"><text class="ak-title" x="40" y="34">CV &amp; site checks</text><text class="ak-subtitle" x="40" y="52">Columns run left to right, one named step per check. The first red step names the failure and blocks the merge.</text></g><g class="ak-stage" data-stage-id="s-source"><rect class="ak-frame ak-frame-stage" x="32" y="88" width="204.3" height="446" rx="12"/><text class="ak-frame-label" x="134.2" y="109" text-anchor="middle">1 · Source checks</text></g><g class="ak-stage" data-stage-id="s-build"><rect class="ak-frame ak-frame-stage" x="288.3" y="88" width="190" height="446" rx="12"/><text class="ak-frame-label" x="383.3" y="109" text-anchor="middle">2 · Build</text></g><g class="ak-stage" data-stage-id="s-output"><rect class="ak-frame ak-frame-stage" x="530.3" y="88" width="190" height="446" rx="12"/><text class="ak-frame-label" x="625.3" y="109" text-anchor="middle">3 · Built output</text></g><g class="ak-edge" data-from="validate" data-to="format" data-edge-id="e0" data-kind="same" data-route="134.2,180 134.2,210" style="--step:1"><path class="ak-edge-path" d="M134.2 180 L134.2 210" pathLength="100" marker-end="url(#ak-arrowhead-d3f8c6e8)"/></g><g class="ak-edge" data-from="format" data-to="lint" data-edge-id="e1" data-kind="same" data-route="134.2,264 134.2,294" style="--step:1"><path class="ak-edge-path" d="M134.2 264 L134.2 294" pathLength="100" marker-end="url(#ak-arrowhead-d3f8c6e8)"/></g><g class="ak-edge" data-from="lint" data-to="types" data-edge-id="e2" data-kind="same" data-route="134.2,348 134.2,378" style="--step:1"><path class="ak-edge-path" d="M134.2 348 L134.2 378" pathLength="100" marker-end="url(#ak-arrowhead-d3f8c6e8)"/></g><g class="ak-edge" data-from="types" data-to="unit" data-edge-id="e3" data-kind="same" data-route="134.2,432 134.2,462" style="--step:1"><path class="ak-edge-path" d="M134.2 432 L134.2 462" pathLength="100" marker-end="url(#ak-arrowhead-d3f8c6e8)"/></g><g class="ak-edge" data-from="pdf" data-to="e2e" data-edge-id="e4" data-kind="same" data-route="625.3,306 625.3,336" style="--step:3"><path class="ak-edge-path" d="M625.3 306 L625.3 336" pathLength="100" marker-end="url(#ak-arrowhead-d3f8c6e8)"/></g><g class="ak-node" data-node-id="validate" data-label="Validate CV" data-role="filter" data-desc="npm run validate" data-family="filter" data-shape="card" tabindex="0" style="--step:0"><rect class="ak-node-mask" x="52" y="126" width="164.3" height="54" rx="10"/><rect class="ak-node-card" x="52" y="126" width="164.3" height="54" rx="10"/><rect class="ak-node-accent" x="53" y="136" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(66 145)"><path d="M2 3h12l-5 5v5l-2-1V8z"/></g><text class="ak-node-label" x="92" y="151">Validate CV</text><text class="ak-node-sub" x="92" y="166">Filter</text></g><g class="ak-node" data-node-id="format" data-label="Prettier" data-role="filter" data-desc="npm run format:check" data-family="filter" data-shape="card" tabindex="0" style="--step:0"><rect class="ak-node-mask" x="52" y="210" width="164.3" height="54" rx="10"/><rect class="ak-node-card" x="52" y="210" width="164.3" height="54" rx="10"/><rect class="ak-node-accent" x="53" y="220" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(66 229)"><path d="M2 3h12l-5 5v5l-2-1V8z"/></g><text class="ak-node-label" x="92" y="235">Prettier</text><text class="ak-node-sub" x="92" y="250">Filter</text></g><g class="ak-node" data-node-id="lint" data-label="ESLint + dep rule" data-role="filter" data-desc="npm run lint, zero warnings" data-family="filter" data-shape="card" tabindex="0" style="--step:0"><rect class="ak-node-mask" x="52" y="294" width="164.3" height="54" rx="10"/><rect class="ak-node-card" x="52" y="294" width="164.3" height="54" rx="10"/><rect class="ak-node-accent" x="53" y="304" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(66 313)"><path d="M2 3h12l-5 5v5l-2-1V8z"/></g><text class="ak-node-label" x="92" y="319">ESLint + dep rule</text><text class="ak-node-sub" x="92" y="334">Filter</text></g><g class="ak-node" data-node-id="types" data-label="Typecheck" data-role="filter" data-desc="npm run typecheck" data-family="filter" data-shape="card" tabindex="0" style="--step:0"><rect class="ak-node-mask" x="52" y="378" width="164.3" height="54" rx="10"/><rect class="ak-node-card" x="52" y="378" width="164.3" height="54" rx="10"/><rect class="ak-node-accent" x="53" y="388" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(66 397)"><path d="M2 3h12l-5 5v5l-2-1V8z"/></g><text class="ak-node-label" x="92" y="403">Typecheck</text><text class="ak-node-sub" x="92" y="418">Filter</text></g><g class="ak-node" data-node-id="unit" data-label="Vitest" data-role="filter" data-desc="npm test, incl. dependency-rule coverage" data-family="filter" data-shape="card" tabindex="0" style="--step:0"><rect class="ak-node-mask" x="52" y="462" width="164.3" height="54" rx="10"/><rect class="ak-node-card" x="52" y="462" width="164.3" height="54" rx="10"/><rect class="ak-node-accent" x="53" y="472" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(66 481)"><path d="M2 3h12l-5 5v5l-2-1V8z"/></g><text class="ak-node-label" x="92" y="487">Vitest</text><text class="ak-node-sub" x="92" y="502">Filter</text></g><g class="ak-node" data-node-id="build" data-label="Static export" data-role="transform" data-desc="npm run build to out/" data-family="transform" data-shape="card" tabindex="0" style="--step:1"><rect class="ak-node-mask" x="308.3" y="294" width="150" height="54" rx="10"/><rect class="ak-node-card" x="308.3" y="294" width="150" height="54" rx="10"/><rect class="ak-node-accent" x="309.3" y="304" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(322.3 313)"><path d="M2 5h6l3 3-3 3H2zM10 8h4"/></g><text class="ak-node-label" x="348.3" y="319">Static export</text><text class="ak-node-sub" x="348.3" y="334">Transform</text></g><g class="ak-node" data-node-id="pdf" data-label="Render PDF" data-role="store" data-desc="Uploaded as the cv-preview artifact" data-family="data" data-shape="card" tabindex="0" style="--step:2"><rect class="ak-node-mask" x="550.3" y="252" width="150" height="54" rx="10"/><rect class="ak-node-card" x="550.3" y="252" width="150" height="54" rx="10"/><rect class="ak-node-accent" x="551.3" y="262" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(564.3 271)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="590.3" y="277">Render PDF</text><text class="ak-node-sub" x="590.3" y="292">Data store</text></g><g class="ak-node" data-node-id="e2e" data-label="Playwright e2e" data-role="filter" data-desc="npm run e2e against out/" data-family="filter" data-shape="card" tabindex="0" style="--step:2"><rect class="ak-node-mask" x="550.3" y="336" width="150" height="54" rx="10"/><rect class="ak-node-card" x="550.3" y="336" width="150" height="54" rx="10"/><rect class="ak-node-accent" x="551.3" y="346" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(564.3 355)"><path d="M2 3h12l-5 5v5l-2-1V8z"/></g><text class="ak-node-label" x="590.3" y="361">Playwright e2e</text><text class="ak-node-sub" x="590.3" y="376">Filter</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="data"><rect class="ak-legend-swatch" x="40" y="570" width="12" height="12" rx="3"/><text x="58" y="580">Data store</text></g><g class="ak-legend-item" data-family="transform"><rect class="ak-legend-swatch" x="127.9" y="570" width="12" height="12" rx="3"/><text x="145.9" y="580">Transform</text></g><g class="ak-legend-item" data-family="filter"><rect class="ak-legend-swatch" x="216" y="570" width="12" height="12" rx="3"/><text x="234" y="580">Filter</text></g></g></svg>

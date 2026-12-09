@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "CV & site checks",
+    "subtitle": "Columns run left to right, one named step per check. The first red step names the failure and blocks the merge.",
+    "description": "CI steps in order: validate CV, format, lint, typecheck, unit tests, build, render PDF (uploaded as cv-preview), e2e smoke tests."
+  },
+  "stages": [
+    {
+      "id": "s-source",
+      "label": "1 \u00b7 Source checks",
+      "order": 0
+    },
+    {
+      "id": "s-build",
+      "label": "2 \u00b7 Build",
+      "order": 1
+    },
+    {
+      "id": "s-output",
+      "label": "3 \u00b7 Built output",
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "validate",
+      "label": "Validate CV",
+      "role": "filter",
+      "stage": "s-source",
+      "description": "npm run validate"
+    },
+    {
+      "id": "format",
+      "label": "Prettier",
+      "role": "filter",
+      "stage": "s-source",
+      "description": "npm run format:check"
+    },
+    {
+      "id": "lint",
+      "label": "ESLint + dep rule",
+      "role": "filter",
+      "stage": "s-source",
+      "description": "npm run lint, zero warnings"
+    },
+    {
+      "id": "types",
+      "label": "Typecheck",
+      "role": "filter",
+      "stage": "s-source",
+      "description": "npm run typecheck"
+    },
+    {
+      "id": "unit",
+      "label": "Vitest",
+      "role": "filter",
+      "stage": "s-source",
+      "description": "npm test, incl. dependency-rule coverage"
+    },
+    {
+      "id": "build",
+      "label": "Static export",
+      "role": "transform",
+      "stage": "s-build",
+      "description": "npm run build to out/"
+    },
+    {
+      "id": "pdf",
+      "label": "Render PDF",
+      "role": "store",
+      "stage": "s-output",
+      "description": "Uploaded as the cv-preview artifact"
+    },
+    {
+      "id": "e2e",
+      "label": "Playwright e2e",
+      "role": "filter",
+      "stage": "s-output",
+      "description": "npm run e2e against out/"
+    }
+  ],
+  "flows": [
+    {
+      "from": "validate",
+      "to": "format"
+    },
+    {
+      "from": "format",
+      "to": "lint"
+    },
+    {
+      "from": "lint",
+      "to": "types"
+    },
+    {
+      "from": "types",
+      "to": "unit"
+    },
+    {
+      "from": "pdf",
+      "to": "e2e"
+    }
+  ]
+}

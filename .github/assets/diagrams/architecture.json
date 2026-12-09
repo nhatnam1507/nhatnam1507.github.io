@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Source dependencies point inward",
+    "subtitle": "Adapters import the core. The core never imports React, Next or the UI.",
+    "description": "Clean Architecture layers: app routes wire gateways and presenters into use cases; presenters and gateways import use-case ports as types only; use cases import the domain; the domain imports nothing."
+  },
+  "boundaries": [
+    {
+      "id": "outer",
+      "label": "Controllers",
+      "components": ["app", "scripts"]
+    },
+    {
+      "id": "adapters",
+      "label": "Adapters",
+      "components": ["presenters", "gateways"]
+    },
+    {
+      "id": "core",
+      "label": "Core",
+      "components": ["usecases", "domain"]
+    }
+  ],
+  "components": [
+    {
+      "id": "app",
+      "label": "src/app routes",
+      "role": "gateway",
+      "layer": 0,
+      "description": "Thin Next.js routes. Each page calls its use case and passes in the gateway and presenter."
+    },
+    {
+      "id": "scripts",
+      "label": "validate-profile.ts",
+      "role": "worker",
+      "layer": 0,
+      "description": "CLI controller and presenter for validateCv (CI gate)."
+    },
+    {
+      "id": "presenters",
+      "label": "presenters (UI)",
+      "role": "frontend",
+      "layer": 1,
+      "description": "presentPortfolio and presentCv implement Present<Output, R>."
+    },
+    {
+      "id": "gateways",
+      "label": "gateways (CV source)",
+      "role": "storage",
+      "layer": 1,
+      "description": "loadProfile implements LoadProfile; profile-data.ts is the embedded CV."
+    },
+    {
+      "id": "usecases",
+      "label": "usecases + ports",
+      "role": "backend",
+      "layer": 2,
+      "description": "viewPortfolio, viewCv, validateCv. ports.ts holds LoadProfile and Present."
+    },
+    {
+      "id": "domain",
+      "label": "domain (entities)",
+      "role": "backend",
+      "layer": 3,
+      "description": "Pure types and rules: toRoles, careerStats, rolesUsing, validateProfile."
+    }
+  ],
+  "connections": [
+    {
+      "from": "app",
+      "to": "presenters",
+      "label": "wires"
+    },
+    {
+      "from": "app",
+      "to": "gateways",
+      "label": "wires"
+    },
+    {
+      "from": "app",
+      "to": "usecases",
+      "label": "calls"
+    },
+    {
+      "from": "scripts",
+      "to": "usecases",
+      "label": "calls"
+    },
+    {
+      "from": "presenters",
+      "to": "usecases",
+      "label": "import type",
+      "kind": "async"
+    },
+    {
+      "from": "gateways",
+      "to": "usecases",
+      "label": "import type",
+      "kind": "async"
+    },
+    {
+      "from": "usecases",
+      "to": "domain",
+      "label": "imports"
+    }
+  ]
+}

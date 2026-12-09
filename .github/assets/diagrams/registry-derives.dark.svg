@@ -1,0 +1,138 @@
+<svg class="ak-diagram-svg" viewBox="0 0 779.6 616" width="779.6" height="616" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One list, every derived view" data-diagram-type="dataflow" data-preset="classic" data-theme="dark" data-animation="none"><title>One list, every derived view</title><desc>registry.ts feeds nav links, the HUD label, the 3D scene shape sequence, kicker numbers and mount order. behaviours.ts must cover every SectionId and SHAPES every ShapeName, checked by the type system.</desc><defs><style>svg{--ak-bg:#090d16;--ak-surface:#0f172a;--ak-surface-border:#1e293b;--ak-text-primary:#f8fafc;--ak-text-secondary:#94a3b8;--ak-text-muted:#64748b;--ak-accent:#38bdf8;--ak-accent-light:#0369a1;--ak-node-bg:#0f172a;--ak-node-border:#334155;--ak-edge-stroke:#475569;--ak-edge-active:#38bdf8;--ak-badge-bg:#1e293b;--ak-font-sans:Arial, Helvetica, "Liberation Sans", sans-serif;--ak-font-mono:ui-monospace, monospace;font-family:var(--ak-font-sans);}
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak:diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style><marker id="ak-arrowhead-6f443451" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-6f443451" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-6f443451" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="779.6" height="616"/><rect class="ak-canvas-grid" x="0" y="0" width="779.6" height="616" fill="url(#ak-grid-6f443451)"/><g class="ak-header"><text class="ak-title" x="40" y="34">One list, every derived view</text><text class="ak-subtitle" x="40" y="52">Order lives only in the registry. SectionId and ShapeName unions turn a missing behaviour or shape into a type error.</text></g><g class="ak-stage" data-stage-id="s-source"><rect class="ak-frame ak-frame-stage" x="32" y="88" width="190" height="446" rx="12"/><text class="ak-frame-label" x="127" y="109" text-anchor="middle">Source</text></g><g class="ak-stage" data-stage-id="s-derived"><rect class="ak-frame ak-frame-stage" x="274" y="88" width="223.6" height="446" rx="12"/><text class="ak-frame-label" x="385.8" y="109" text-anchor="middle">Derived</text></g><g class="ak-stage" data-stage-id="s-out"><rect class="ak-frame ak-frame-stage" x="549.6" y="88" width="190" height="446" rx="12"/><text class="ak-frame-label" x="644.6" y="109" text-anchor="middle">On the page</text></g><g class="ak-edge" data-from="registry" data-to="nav" data-edge-id="e0" data-kind="forward" data-route="202,302 230,302 230,153 294,153" style="--step:1"><path class="ak-edge-path" d="M202 302 L220 302 Q230 302 230 292 L230 163 Q230 153 240 153 L294 153" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="registry" data-to="hud" data-edge-id="e1" data-kind="forward" data-route="202,311.5 242,311.5 242,237 294,237" style="--step:1"><path class="ak-edge-path" d="M202 311.5 L232 311.5 Q242 311.5 242 301.5 L242 247 Q242 237 252 237 L294 237" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="registry" data-to="kicker" data-edge-id="e2" data-kind="forward" data-route="202,321 294,321" style="--step:1"><path class="ak-edge-path" d="M202 321 L294 321" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="registry" data-to="shapes" data-edge-id="e3" data-kind="forward" data-route="202,330.5 254,330.5 254,405 294,405" style="--step:1"><path class="ak-edge-path" d="M202 330.5 L244 330.5 Q254 330.5 254 340.5 L254 395 Q254 405 264 405 L294 405" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="registry" data-to="mount" data-edge-id="e4" data-kind="forward" data-route="202,340 266,340 266,489 294,489" style="--step:1"><path class="ak-edge-path" d="M202 340 L256 340 Q266 340 266 350 L266 479 Q266 489 276 489 L294 489" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="nav" data-to="page" data-edge-id="e5" data-kind="forward" data-route="477.6,153 505.6,153 505.6,302 569.6,302" style="--step:2"><path class="ak-edge-path" d="M477.6 153 L495.6 153 Q505.6 153 505.6 163 L505.6 292 Q505.6 302 515.6 302 L569.6 302" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="hud" data-to="page" data-edge-id="e6" data-kind="forward" data-route="477.6,237 517.6,237 517.6,311.5 569.6,311.5" style="--step:2"><path class="ak-edge-path" d="M477.6 237 L507.6 237 Q517.6 237 517.6 247 L517.6 301.5 Q517.6 311.5 527.6 311.5 L569.6 311.5" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="kicker" data-to="page" data-edge-id="e7" data-kind="forward" data-route="477.6,321 569.6,321" style="--step:2"><path class="ak-edge-path" d="M477.6 321 L569.6 321" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="shapes" data-to="page" data-edge-id="e8" data-kind="forward" data-route="477.6,405 529.6,405 529.6,330.5 569.6,330.5" style="--step:2"><path class="ak-edge-path" d="M477.6 405 L519.6 405 Q529.6 405 529.6 395 L529.6 340.5 Q529.6 330.5 539.6 330.5 L569.6 330.5" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-edge" data-from="mount" data-to="page" data-edge-id="e9" data-kind="forward" data-route="477.6,489 541.6,489 541.6,340 569.6,340" style="--step:2"><path class="ak-edge-path" d="M477.6 489 L531.6 489 Q541.6 489 541.6 479 L541.6 350 Q541.6 340 551.6 340 L569.6 340" pathLength="100" marker-end="url(#ak-arrowhead-6f443451)"/></g><g class="ak-node" data-node-id="registry" data-label="registry.ts" data-role="store" data-desc="" data-family="data" data-shape="card" tabindex="0" style="--step:0"><rect class="ak-node-mask" x="52" y="294" width="150" height="54" rx="10"/><rect class="ak-node-card" x="52" y="294" width="150" height="54" rx="10"/><rect class="ak-node-accent" x="53" y="304" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(66 313)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="92" y="319">registry.ts</text><text class="ak-node-sub" x="92" y="334">Data store</text></g><g class="ak-node" data-node-id="nav" data-label="Nav links + numbers" data-role="transform" data-desc="" data-family="transform" data-shape="card" tabindex="0" style="--step:1"><rect class="ak-node-mask" x="294" y="126" width="183.6" height="54" rx="10"/><rect class="ak-node-card" x="294" y="126" width="183.6" height="54" rx="10"/><rect class="ak-node-accent" x="295" y="136" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(308 145)"><path d="M2 5h6l3 3-3 3H2zM10 8h4"/></g><text class="ak-node-label" x="334" y="151">Nav links + numbers</text><text class="ak-node-sub" x="334" y="166">Transform</text></g><g class="ak-node" data-node-id="hud" data-label="HUD label" data-role="transform" data-desc="" data-family="transform" data-shape="card" tabindex="0" style="--step:1"><rect class="ak-node-mask" x="294" y="210" width="183.6" height="54" rx="10"/><rect class="ak-node-card" x="294" y="210" width="183.6" height="54" rx="10"/><rect class="ak-node-accent" x="295" y="220" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(308 229)"><path d="M2 5h6l3 3-3 3H2zM10 8h4"/></g><text class="ak-node-label" x="334" y="235">HUD label</text><text class="ak-node-sub" x="334" y="250">Transform</text></g><g class="ak-node" data-node-id="kicker" data-label="Kicker numbers" data-role="transform" data-desc="" data-family="transform" data-shape="card" tabindex="0" style="--step:1"><rect class="ak-node-mask" x="294" y="294" width="183.6" height="54" rx="10"/><rect class="ak-node-card" x="294" y="294" width="183.6" height="54" rx="10"/><rect class="ak-node-accent" x="295" y="304" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(308 313)"><path d="M2 5h6l3 3-3 3H2zM10 8h4"/></g><text class="ak-node-label" x="334" y="319">Kicker numbers</text><text class="ak-node-sub" x="334" y="334">Transform</text></g><g class="ak-node" data-node-id="shapes" data-label="3D shape sequence" data-role="transform" data-desc="" data-family="transform" data-shape="card" tabindex="0" style="--step:1"><rect class="ak-node-mask" x="294" y="378" width="183.6" height="54" rx="10"/><rect class="ak-node-card" x="294" y="378" width="183.6" height="54" rx="10"/><rect class="ak-node-accent" x="295" y="388" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(308 397)"><path d="M2 5h6l3 3-3 3H2zM10 8h4"/></g><text class="ak-node-label" x="334" y="403">3D shape sequence</text><text class="ak-node-sub" x="334" y="418">Transform</text></g><g class="ak-node" data-node-id="mount" data-label="Mount order" data-role="transform" data-desc="ScrollTrigger pins must be created top to bottom." data-family="transform" data-shape="card" tabindex="0" style="--step:1"><rect class="ak-node-mask" x="294" y="462" width="183.6" height="54" rx="10"/><rect class="ak-node-card" x="294" y="462" width="183.6" height="54" rx="10"/><rect class="ak-node-accent" x="295" y="472" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(308 481)"><path d="M2 5h6l3 3-3 3H2zM10 8h4"/></g><text class="ak-node-label" x="334" y="487">Mount order</text><text class="ak-node-sub" x="334" y="502">Transform</text></g><g class="ak-node" data-node-id="page" data-label="Portfolio page" data-role="consumer" data-desc="" data-family="client" data-shape="card" tabindex="0" style="--step:2"><rect class="ak-node-mask" x="569.6" y="294" width="150" height="54" rx="10"/><rect class="ak-node-card" x="569.6" y="294" width="150" height="54" rx="10"/><rect class="ak-node-accent" x="570.6" y="304" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(583.6 313)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="609.6" y="319">Portfolio page</text><text class="ak-node-sub" x="609.6" y="334">Client</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="client"><rect class="ak-legend-swatch" x="40" y="570" width="12" height="12" rx="3"/><text x="58" y="580">Client</text></g><g class="ak-legend-item" data-family="data"><rect class="ak-legend-swatch" x="107.7" y="570" width="12" height="12" rx="3"/><text x="125.7" y="580">Data store</text></g><g class="ak-legend-item" data-family="transform"><rect class="ak-legend-swatch" x="195.6" y="570" width="12" height="12" rx="3"/><text x="213.6" y="580">Transform</text></g></g></svg>

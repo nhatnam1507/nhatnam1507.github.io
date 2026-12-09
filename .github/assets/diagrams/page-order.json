@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Page order",
+    "subtitle": "registry.ts, top to bottom",
+    "description": "Blocks in registry order: hero, about, experience, stack, the marquee strip (decorative, unnumbered), credentials, contact."
+  },
+  "stages": [
+    {
+      "id": "s-page",
+      "label": "Blocks",
+      "order": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hero",
+      "label": "01 hero",
+      "role": "consumer",
+      "stage": "s-page"
+    },
+    {
+      "id": "about",
+      "label": "02 about",
+      "role": "consumer",
+      "stage": "s-page"
+    },
+    {
+      "id": "experience",
+      "label": "03 experience",
+      "role": "consumer",
+      "stage": "s-page"
+    },
+    {
+      "id": "stack",
+      "label": "04 stack",
+      "role": "consumer",
+      "stage": "s-page"
+    },
+    {
+      "id": "marquee",
+      "label": "marquee \u00b7 strip",
+      "role": "consumer",
+      "stage": "s-page",
+      "description": "kind: 'strip' is decorative: not wrapped in a section, not numbered, not tracked."
+    },
+    {
+      "id": "credentials",
+      "label": "05 credentials",
+      "role": "consumer",
+      "stage": "s-page"
+    },
+    {
+      "id": "contact",
+      "label": "06 contact",
+      "role": "consumer",
+      "stage": "s-page"
+    }
+  ],
+  "flows": [
+    {
+      "from": "hero",
+      "to": "about"
+    },
+    {
+      "from": "about",
+      "to": "experience"
+    },
+    {
+      "from": "experience",
+      "to": "stack"
+    },
+    {
+      "from": "stack",
+      "to": "marquee"
+    },
+    {
+      "from": "marquee",
+      "to": "credentials"
+    },
+    {
+      "from": "credentials",
+      "to": "contact"
+    }
+  ]
+}

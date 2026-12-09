@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "One list, every derived view",
+    "subtitle": "Order lives only in the registry. SectionId and ShapeName unions turn a missing behaviour or shape into a type error.",
+    "description": "registry.ts feeds nav links, the HUD label, the 3D scene shape sequence, kicker numbers and mount order. behaviours.ts must cover every SectionId and SHAPES every ShapeName, checked by the type system."
+  },
+  "stages": [
+    {
+      "id": "s-source",
+      "label": "Source",
+      "order": 0
+    },
+    {
+      "id": "s-derived",
+      "label": "Derived",
+      "order": 1
+    },
+    {
+      "id": "s-out",
+      "label": "On the page",
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "registry",
+      "label": "registry.ts",
+      "role": "store",
+      "stage": "s-source"
+    },
+    {
+      "id": "nav",
+      "label": "Nav links + numbers",
+      "role": "transform",
+      "stage": "s-derived"
+    },
+    {
+      "id": "hud",
+      "label": "HUD label",
+      "role": "transform",
+      "stage": "s-derived"
+    },
+    {
+      "id": "kicker",
+      "label": "Kicker numbers",
+      "role": "transform",
+      "stage": "s-derived"
+    },
+    {
+      "id": "shapes",
+      "label": "3D shape sequence",
+      "role": "transform",
+      "stage": "s-derived"
+    },
+    {
+      "id": "mount",
+      "label": "Mount order",
+      "role": "transform",
+      "stage": "s-derived",
+      "description": "ScrollTrigger pins must be created top to bottom."
+    },
+    {
+      "id": "page",
+      "label": "Portfolio page",
+      "role": "consumer",
+      "stage": "s-out"
+    }
+  ],
+  "flows": [
+    {
+      "from": "registry",
+      "to": "nav"
+    },
+    {
+      "from": "registry",
+      "to": "hud"
+    },
+    {
+      "from": "registry",
+      "to": "kicker"
+    },
+    {
+      "from": "registry",
+      "to": "shapes"
+    },
+    {
+      "from": "registry",
+      "to": "mount"
+    },
+    {
+      "from": "nav",
+      "to": "page"
+    },
+    {
+      "from": "hud",
+      "to": "page"
+    },
+    {
+      "from": "kicker",
+      "to": "page"
+    },
+    {
+      "from": "shapes",
+      "to": "page"
+    },
+    {
+      "from": "mount",
+      "to": "page"
+    }
+  ]
+}
