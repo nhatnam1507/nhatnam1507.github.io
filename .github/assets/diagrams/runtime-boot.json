@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "PageRuntime: one useGSAP effect",
+    "subtitle": "Columns run left to right. Teardown aborts ctx.signal and reverts the gsap context.",
+    "description": "Build ctx, create the scene (or null without WebGL), start Lenis stopped, provide services, mount every block in registry order, reveals/cursor/tracker, boot screen, then start Lenis, run onReady and refresh ScrollTrigger."
+  },
+  "stages": [
+    {
+      "id": "s-setup",
+      "label": "1 \u00b7 Set up",
+      "order": 0
+    },
+    {
+      "id": "s-mount",
+      "label": "2 \u00b7 Mount",
+      "order": 1
+    },
+    {
+      "id": "s-start",
+      "label": "3 \u00b7 Start",
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ctx",
+      "label": "Build ctx from view",
+      "role": "transform",
+      "stage": "s-setup",
+      "description": "Roles and stats arrive computed; now is the build time."
+    },
+    {
+      "id": "scene",
+      "label": "3D scene (or null)",
+      "role": "transform",
+      "stage": "s-setup",
+      "description": "null without WebGL."
+    },
+    {
+      "id": "lenis",
+      "label": "Lenis, stopped",
+      "role": "transform",
+      "stage": "s-setup"
+    },
+    {
+      "id": "services",
+      "label": "Jumps + export",
+      "role": "transform",
+      "stage": "s-setup",
+      "description": "Provides ctx.services: navigate, exportCv, toast."
+    },
+    {
+      "id": "mount",
+      "label": "mount() every block",
+      "role": "consumer",
+      "stage": "s-mount",
+      "description": "Registry order, so ScrollTrigger pins are created top to bottom."
+    },
+    {
+      "id": "chrome",
+      "label": "Reveals, cursor, tracker",
+      "role": "transform",
+      "stage": "s-mount"
+    },
+    {
+      "id": "boot",
+      "label": "Boot screen",
+      "role": "transform",
+      "stage": "s-start"
+    },
+    {
+      "id": "ready",
+      "label": "onReady() every block",
+      "role": "consumer",
+      "stage": "s-start"
+    },
+    {
+      "id": "live",
+      "label": "Lenis on + refresh",
+      "role": "transform",
+      "stage": "s-start",
+      "description": "ScrollTrigger.refresh() once everything is mounted."
+    }
+  ],
+  "flows": [
+    {
+      "from": "ctx",
+      "to": "scene"
+    },
+    {
+      "from": "scene",
+      "to": "lenis"
+    },
+    {
+      "from": "lenis",
+      "to": "services"
+    },
+    {
+      "from": "mount",
+      "to": "chrome"
+    },
+    {
+      "from": "boot",
+      "to": "ready"
+    },
+    {
+      "from": "ready",
+      "to": "live"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Updating the CV",
+    "subtitle": "Edit one file. CI proves it, Deploy publishes it. Nobody commits a PDF by hand.",
+    "description": "Edit src/gateways/profile-data.ts and open a pull request; CI validates, runs every check and uploads a cv-preview PDF; after review, merging to main triggers Deploy, which rebuilds the PDF and publishes out/ to GitHub Pages. A weekly schedule also redeploys to refresh build-time dates."
+  },
+  "participants": [
+    { "id": "you", "label": "You", "role": "client" },
+    { "id": "repo", "label": "GitHub repo", "role": "gateway" },
+    { "id": "ci", "label": "CI workflow", "role": "service" },
+    { "id": "deploy", "label": "Deploy workflow", "role": "service" },
+    { "id": "pages", "label": "GitHub Pages", "role": "external" }
+  ],
+  "messages": [
+    { "from": "you", "to": "repo", "label": "PR editing profile-data.ts", "kind": "sync-call" },
+    { "from": "repo", "to": "ci", "label": "pull_request", "kind": "sync-call" },
+    { "from": "ci", "to": "ci", "label": "validate + all checks", "kind": "self-call" },
+    { "from": "ci", "to": "you", "label": "red step: fix and push", "kind": "error" },
+    { "from": "ci", "to": "you", "label": "cv-preview PDF", "kind": "return" },
+    { "from": "you", "to": "repo", "label": "merge to main", "kind": "sync-call" },
+    { "from": "repo", "to": "deploy", "label": "push to main (or weekly)", "kind": "async-signal" },
+    { "from": "deploy", "to": "deploy", "label": "checks + fresh PDF", "kind": "self-call" },
+    { "from": "deploy", "to": "pages", "label": "publish out/", "kind": "sync-call" },
+    { "from": "pages", "to": "deploy", "label": "site + PDF live", "kind": "return" }
+  ]
+}

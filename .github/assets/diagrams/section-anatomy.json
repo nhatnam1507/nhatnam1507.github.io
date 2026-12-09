@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Anatomy of a section",
+    "subtitle": "Markup ships as static HTML; only the behaviour runs in the browser.",
+    "description": "Each sections/<name>/ folder holds index.ts (defineSection), View.tsx (a Server Component), behaviour.ts (client animation) and its CSS. The shell lists them in registry.ts, behaviours.ts and portfolio.css."
+  },
+  "boundaries": [
+    {
+      "id": "shell",
+      "label": "portfolio/ shell",
+      "components": ["registry", "behaviours", "css-entry", "runtime"]
+    },
+    {
+      "id": "section",
+      "label": "sections/<name>/",
+      "components": ["index", "view", "behaviour", "css"]
+    }
+  ],
+  "components": [
+    {
+      "id": "registry",
+      "label": "registry.ts",
+      "role": "gateway",
+      "layer": 0
+    },
+    {
+      "id": "runtime",
+      "label": "runtime.tsx",
+      "role": "worker",
+      "layer": 0,
+      "description": "PageRuntime: one useGSAP effect mounts every behaviour in registry order."
+    },
+    {
+      "id": "behaviours",
+      "label": "behaviours.ts",
+      "role": "worker",
+      "layer": 1
+    },
+    {
+      "id": "css-entry",
+      "label": "portfolio.css",
+      "role": "storage",
+      "layer": 0,
+      "description": "Ordered @import list: cascade order matters."
+    },
+    {
+      "id": "index",
+      "label": "index.ts",
+      "role": "gateway",
+      "layer": 2,
+      "description": "defineSection({ id, kind, label, shape, View }). Never imports gsap."
+    },
+    {
+      "id": "view",
+      "label": "View.tsx (server)",
+      "role": "frontend",
+      "layer": 3,
+      "description": "Server Component rendered at build time. Ships no JS."
+    },
+    {
+      "id": "behaviour",
+      "label": "behaviour.ts (client)",
+      "role": "worker",
+      "layer": 2,
+      "description": "defineBehaviour({ mount, onReady }): GSAP / ScrollTrigger code."
+    },
+    {
+      "id": "css",
+      "label": "<name>.css",
+      "role": "storage",
+      "layer": 2
+    }
+  ],
+  "connections": [
+    {
+      "from": "registry",
+      "to": "index",
+      "label": "lists"
+    },
+    {
+      "from": "index",
+      "to": "view",
+      "label": "View"
+    },
+    {
+      "from": "runtime",
+      "to": "behaviours",
+      "label": "mounts"
+    },
+    {
+      "from": "behaviours",
+      "to": "behaviour",
+      "label": "id to behaviour"
+    },
+    {
+      "from": "css-entry",
+      "to": "css",
+      "label": "@import"
+    }
+  ]
+}
