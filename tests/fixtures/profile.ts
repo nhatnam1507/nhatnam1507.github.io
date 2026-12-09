@@ -1,5 +1,5 @@
 // A small, stable profile for unit tests, independent of the real CV so
-// editing src/content/profile.ts never breaks the domain tests.
+// editing src/gateways/profile-data.ts never breaks the domain tests.
 import type { Profile } from '@/domain/types';
 
 export const fixtureProfile = (): Profile => ({

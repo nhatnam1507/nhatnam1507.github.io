@@ -2,10 +2,10 @@
 // reduced motion (see playwright.config.ts). Expectations come from the
 // section contract and registry, plus which sections pin by design.
 import type { Page } from '@playwright/test';
-import { MEDIA, NAV_HEIGHT } from '@/shared/env';
-import { pad2 } from '@/shared/dom';
-import { HOPS, IDLE_CAPTION } from '@/sections/stack/content';
-import type { SectionId } from '@/shell/contract';
+import { MEDIA, NAV_HEIGHT } from '@/presenters/shared/env';
+import { pad2 } from '@/presenters/shared/dom';
+import { HOPS, IDLE_CAPTION } from '@/presenters/portfolio/sections/stack/content';
+import type { SectionId } from '@/presenters/portfolio/shell/contract';
 import { expect, expectedNavLinks, expectedSections, openPortfolio, test, waitForBoot } from './support';
 
 /** The sections that pin on desktop (with reduced motion only the experience timeline pins). */

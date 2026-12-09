@@ -12,7 +12,7 @@ import { mkdir, readFile, stat } from 'node:fs/promises';
 import { dirname, extname, isAbsolute, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser } from 'playwright';
-import { CV_PDF_PATH } from '../src/shared/site';
+import { CV_PDF_PATH } from '../src/presenters/shared/site';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE_DIR = join(ROOT, 'out');
@@ -109,10 +109,10 @@ async function main(): Promise<number> {
       `✓ wrote ${relative(process.cwd(), out) || out} (${pages} page${pages === 1 ? '' : 's'}, ${(pdf.length / 1024).toFixed(0)} KB)`,
     );
     if (pages > EXPECTED_MAX_PAGES) {
-      const msg = `The CV is now ${pages} pages (designed for ${EXPECTED_MAX_PAGES}). Consider trimming bullets in src/content/profile.ts.`;
+      const msg = `The CV is now ${pages} pages (designed for ${EXPECTED_MAX_PAGES}). Consider trimming bullets in src/gateways/profile-data.ts.`;
       console.warn(`! ${msg}`);
       if (process.env.GITHUB_ACTIONS === 'true')
-        console.log(`::warning file=src/content/profile.ts,title=CV length::${msg}`);
+        console.log(`::warning file=src/gateways/profile-data.ts,title=CV length::${msg}`);
     }
     return 0;
   } finally {

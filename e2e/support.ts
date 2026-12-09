@@ -1,13 +1,13 @@
 // Shared helpers for the smoke tests (not a spec itself).
 //
 // Expectations come from the section contract, not from hard-coded lists:
-// src/shell/registry.ts is the single source of truth for page order, kicker
+// src/presenters/portfolio/shell/registry.ts is the single source of truth for page order, kicker
 // numbers and nav numbers, so the tests import it. That import only pulls the
 // definitions and their Server Component Views (plain TSX, no CSS or browser
 // APIs), which Playwright's TypeScript loader handles, including the `@/` alias.
 import { expect, test as base, type Page } from '@playwright/test';
-import { navSections } from '@/shell/contract';
-import { sectionMeta } from '@/shell/registry';
+import { navSections } from '@/presenters/portfolio/shell/contract';
+import { sectionMeta } from '@/presenters/portfolio/shell/registry';
 
 /** Numbered sections in page order; `index` is the kicker / nav / HUD number. */
 export const expectedSections = sectionMeta.map((section, index) => ({ ...section, index }));

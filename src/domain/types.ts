@@ -1,4 +1,4 @@
-// The CV's shape. content/profile.ts is typed by these, and the domain rules
+// The CV's shape. gateways/profile-data.ts is typed by these, and the domain rules
 // (career.ts, profile-rules.ts) work on them. Pure types, no runtime code.
 
 export interface Contact {

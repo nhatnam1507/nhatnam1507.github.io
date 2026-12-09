@@ -1,13 +1,13 @@
 // Smoke tests for the other public URLs: the printable CV page and the PDF.
 // Viewport-independent, so they only run in the desktop project.
-import { CV_PDF_PATH } from '@/shared/site';
+import { CV_PDF_PATH } from '@/presenters/shared/site';
 import { expect, test } from './support';
 
 test('/cv.html loads without the portfolio chrome and reaches body.is-ready', async ({ page }) => {
   const response = await page.goto('/cv.html');
   expect(response?.status()).toBe(200);
   await expect(page.locator('#cv')).toBeAttached();
-  // The print layout must not load the portfolio's chrome or WebGL canvas (PLAN.md D7).
+  // The print layout must not load the portfolio's chrome or WebGL canvas: the two routes are separate root layouts.
   await expect(page.locator('#webgl, .nav, #boot')).toHaveCount(0);
 
   // scripts/build-pdf.ts waits for this signal (fonts loaded) before printing.

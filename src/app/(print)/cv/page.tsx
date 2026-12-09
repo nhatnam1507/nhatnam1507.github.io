@@ -1,12 +1,8 @@
-import { profile } from '@/content/profile';
-import { CvSheet } from '@/cv/CvSheet';
-import { CvToolbar } from '@/cv/CvToolbar';
+// Controller: runs the CV use case with the CV gateway and the A4 sheet presenter.
+import { loadProfile } from '@/gateways/load-profile';
+import { presentCv } from '@/presenters/cv/present-cv';
+import { viewCv } from '@/usecases/view-cv';
 
 export default function CvPage() {
-  return (
-    <>
-      <CvToolbar />
-      <CvSheet profile={profile} />
-    </>
-  );
+  return viewCv({ loadProfile, present: presentCv });
 }
