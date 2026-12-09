@@ -3,12 +3,14 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { allSkills } from '@/domain/career';
-import { createPageContext } from '@/presenters/portfolio/shell/context';
 import { MarqueeView } from '@/presenters/portfolio/sections/marquee/View';
+import { viewPortfolio } from '@/usecases/view-portfolio';
 import { fixtureProfile } from '../../../../fixtures/profile';
 
 const profile = fixtureProfile();
-const ctx = { ...createPageContext(new Date('2026-09-28T12:00:00+07:00')), profile, index: -1 };
+const now = new Date('2026-09-28T12:00:00+07:00');
+const view = await viewPortfolio({ loadProfile: async () => profile, present: (v) => v }, now);
+const ctx = { ...view, index: -1 };
 const html = renderToStaticMarkup(createElement(MarqueeView, { ctx }));
 const row = allSkills(profile)
   .map((skill) => `<span>${skill}</span><i>✦</i>`)

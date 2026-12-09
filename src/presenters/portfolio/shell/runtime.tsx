@@ -8,8 +8,8 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from '@/presenters/shared/lib';
 import { $ } from '@/presenters/shared/dom';
 import { getEnv, type Env } from '@/presenters/shared/env';
+import type { PortfolioView } from '@/usecases/view-portfolio';
 import { behaviours } from './behaviours';
-import { createPageContext } from './context';
 import {
   isSection,
   navSections,
@@ -41,12 +41,16 @@ function tryCreateScene(sections: readonly SectionMeta[], env: Env, signal: Abor
   }
 }
 
-export function PageRuntime({ blocks, nowISO }: { blocks: readonly BlockMeta[]; nowISO: string }) {
+/** The portfolio use case's output as it crosses to the client: a Date can't, so `now` travels as an ISO string. */
+export type WireView = Omit<PortfolioView, 'now'> & { nowISO: string };
+
+export function PageRuntime({ blocks, view }: { blocks: readonly BlockMeta[]; view: WireView }) {
   useGSAP((_context, contextSafe) => {
     const controller = new AbortController();
     const { signal } = controller;
     const env = getEnv();
-    const page = createPageContext(new Date(nowISO));
+    const { nowISO, ...data } = view;
+    const page: PortfolioView = { ...data, now: new Date(nowISO) };
     const sections = blocks.filter(isSection);
     const navTargets = navSections(sections).map((s) => s.id);
 

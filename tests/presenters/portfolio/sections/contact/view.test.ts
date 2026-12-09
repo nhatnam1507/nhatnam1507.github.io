@@ -2,12 +2,13 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
-import { createPageContext } from '@/presenters/portfolio/shell/context';
 import { ContactView } from '@/presenters/portfolio/sections/contact/View';
+import { viewPortfolio } from '@/usecases/view-portfolio';
 import { fixtureProfile } from '../../../../fixtures/profile';
 
 const now = new Date('2026-09-28T12:00:00+07:00');
-const ctx = { ...createPageContext(now), profile: fixtureProfile(), index: 6 };
+const view = await viewPortfolio({ loadProfile: async () => fixtureProfile(), present: (v) => v }, now);
+const ctx = { ...view, index: 6 };
 const html = renderToStaticMarkup(createElement(ContactView, { ctx }));
 
 describe('ContactView', () => {

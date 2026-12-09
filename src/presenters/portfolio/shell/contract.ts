@@ -11,7 +11,7 @@
 // Adding a feature = create presenters/portfolio/sections/<name>/, list it in registry.ts and
 // behaviours.ts, and add its CSS to presenters/portfolio/portfolio.css (open/closed).
 import type { ReactNode } from 'react';
-import type { CareerStats, Profile, Role } from '@/domain/types';
+import type { PortfolioView } from '@/usecases/view-portfolio';
 import type { Env } from '@/presenters/shared/env';
 
 export type { Env };
@@ -38,13 +38,9 @@ export interface ShellServices {
   toast(html: string): void;
 }
 
-/** Data only, safe for Server Components. */
-export interface PageContext {
-  profile: Profile;
-  /** oldest first */
-  roles: Role[];
-  stats: CareerStats;
-  /** build time (D9): Views and behaviours agree on it */
+/** The portfolio use case's output plus the block's position. Data only, safe for Server Components. */
+export interface PageContext extends PortfolioView {
+  /** build time, so the server-rendered Views and the client behaviours agree on it */
   now: Date;
   /** position among sections (hero = 0; strips get -1) */
   index: number;
