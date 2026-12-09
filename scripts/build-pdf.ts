@@ -18,7 +18,6 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE_DIR = join(ROOT, 'out');
 const DEFAULT_OUT = join(ROOT, 'public', CV_PDF_PATH);
 const CV_URL_PATH = '/cv.html';
-const EXPECTED_MAX_PAGES = 2;
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html',
@@ -108,12 +107,6 @@ async function main(): Promise<number> {
     console.log(
       `✓ wrote ${relative(process.cwd(), out) || out} (${pages} page${pages === 1 ? '' : 's'}, ${(pdf.length / 1024).toFixed(0)} KB)`,
     );
-    if (pages > EXPECTED_MAX_PAGES) {
-      const msg = `The CV is now ${pages} pages (designed for ${EXPECTED_MAX_PAGES}). Consider trimming bullets in src/gateways/profile-data.ts.`;
-      console.warn(`! ${msg}`);
-      if (process.env.GITHUB_ACTIONS === 'true')
-        console.log(`::warning file=src/gateways/profile-data.ts,title=CV length::${msg}`);
-    }
     return 0;
   } finally {
     await browser?.close();

@@ -218,5 +218,5 @@ Sections never call gsap from a React `useEffect`, and never reach into shell DO
 - **Deploy** (`.github/workflows/deploy.yml`) runs on push to `main` and weekly: `npm run check` → a fresh PDF into `out/assets/cv/` → publish `out/` to GitHub Pages (source: GitHub Actions). The PDF committed in `public/assets/cv/` is only a local copy; the published one is always rebuilt.
 - `main` is protected: changes land only through a pull request, and the **CV & site checks** job must pass (admins included, no approval required).
 - Both workflows use the composite `.github/actions/setup` (Node 22, `npm ci` with the Playwright browser download skipped, the runner's Chrome via `CHROMIUM_PATH`).
-- `scripts/build-pdf.ts` serves `out/`, waits for `body.is-ready` (set by `CvToolbar` after fonts load), and warns (doesn't fail) if the CV exceeds 2 pages.
+- `scripts/build-pdf.ts` serves `out/`, waits for `body.is-ready` (set by `CvToolbar` after fonts load), and reports the page count. The CV has no page limit: it runs as long as its content.
 - Never silence the quality gate: no `eslint-disable`, no `@ts-ignore`, no `test.skip`/`.only`.
