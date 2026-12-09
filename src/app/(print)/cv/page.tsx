@@ -1,6 +1,6 @@
-import { profile } from '@/content/profile';
-import { CvSheet } from '@/cv/CvSheet';
-import { CvToolbar } from '@/cv/CvToolbar';
+import { profile } from '@/gateways/profile-data';
+import { CvSheet } from '@/presenters/cv/CvSheet';
+import { CvToolbar } from '@/presenters/cv/CvToolbar';
 
 export default function CvPage() {
   return (

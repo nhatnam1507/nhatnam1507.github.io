@@ -1,11 +1,11 @@
 // The portfolio: chrome + every block from the registry, server-rendered at
 // build time, plus the client runtime that mounts their behaviours.
-import { Chrome } from '@/shell/chrome';
-import { createPageContext } from '@/shell/context';
-import { blockMeta, blocks, sectionMeta, sections } from '@/shell/registry';
-import { PageRuntime } from '@/shell/runtime';
-import { SectionFrame } from '@/shell/SectionFrame';
-import { CV_PDF_PATH } from '@/shared/site';
+import { Chrome } from '@/presenters/portfolio/shell/chrome';
+import { createPageContext } from '@/presenters/portfolio/shell/context';
+import { blockMeta, blocks, sectionMeta, sections } from '@/presenters/portfolio/shell/registry';
+import { PageRuntime } from '@/presenters/portfolio/shell/runtime';
+import { SectionFrame } from '@/presenters/portfolio/shell/SectionFrame';
+import { CV_PDF_PATH } from '@/presenters/shared/site';
 
 const PERSON_JSON_LD = {
   '@context': 'https://schema.org',

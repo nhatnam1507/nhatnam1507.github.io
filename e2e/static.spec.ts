@@ -1,6 +1,6 @@
 // Smoke tests for the other public URLs: the printable CV page and the PDF.
 // Viewport-independent, so they only run in the desktop project.
-import { CV_PDF_PATH } from '@/shared/site';
+import { CV_PDF_PATH } from '@/presenters/shared/site';
 import { expect, test } from './support';
 
 test('/cv.html loads without the portfolio chrome and reaches body.is-ready', async ({ page }) => {

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { baseMetadata, preloadFonts } from '@/shared/metadata';
-import '@/shared/styles/fonts.css';
-import '@/cv/cv.css';
+import { baseMetadata, preloadFonts } from '@/presenters/shared/metadata';
+import '@/presenters/shared/styles/fonts.css';
+import '@/presenters/cv/cv.css';
 
 export const metadata: Metadata = {
   ...baseMetadata,

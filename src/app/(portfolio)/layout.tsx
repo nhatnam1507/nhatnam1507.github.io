@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { baseMetadata, preloadFonts } from '@/shared/metadata';
-import { SITE_URL } from '@/shared/site';
-import '@/styles/portfolio.css';
+import { baseMetadata, preloadFonts } from '@/presenters/shared/metadata';
+import { SITE_URL } from '@/presenters/shared/site';
+import '@/presenters/portfolio/portfolio.css';
 
 const TITLE = 'Nam Nguyen Nhat — Senior Software Engineer';
 

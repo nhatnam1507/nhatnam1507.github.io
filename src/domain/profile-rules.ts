@@ -1,4 +1,4 @@
-// Domain rules for the CV source of truth (src/content/profile.ts). Pure: no DOM, no Node APIs,
+// Domain rules for the CV source of truth (src/gateways/profile-data.ts). Pure: no DOM, no Node APIs,
 // so the same rules run in CI (scripts/validate-profile.ts), in unit tests
 // and, if ever needed, in the browser.
 //

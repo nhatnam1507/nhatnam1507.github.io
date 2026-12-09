@@ -1,13 +1,13 @@
 // Validates the CV source of truth. Exit code 1 on any error.
 // Usage: npm run validate
 // In GitHub Actions each error is also emitted as an annotation on the
-// offending line of src/content/profile.ts, so it shows up in the PR diff.
+// offending line of src/gateways/profile-data.ts, so it shows up in the PR diff.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { profile } from '../src/content/profile';
+import { profile } from '../src/gateways/profile-data';
 import { validateProfile } from '../src/domain/profile-rules';
 
-const FILE = 'src/content/profile.ts';
+const FILE = 'src/gateways/profile-data.ts';
 const source = await readFile(fileURLToPath(new URL(`../${FILE}`, import.meta.url)), 'utf8');
 const lines = source.split('\n');
 
