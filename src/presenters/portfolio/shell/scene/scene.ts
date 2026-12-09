@@ -1,6 +1,7 @@
 // Three.js particle "core" that morphs between shapes as the page scrolls.
 // The shape sequence comes from the page registry (one shape per section);
 // the tracker drives `setProgress` with a float index into it.
+import 'client-only';
 import * as THREE from 'three';
 import type { SceneHandle, ShapeName } from '../contract';
 import { SHAPES, type Shape } from './shapes';

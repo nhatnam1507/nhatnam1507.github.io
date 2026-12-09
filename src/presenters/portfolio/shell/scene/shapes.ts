@@ -2,6 +2,7 @@
 // Float32Array(count * 3) positions; each Shape also says where it sits on
 // screen (x/y offset in world units, scale, tilt, opacity) so the object never
 // fights the copy of the section it belongs to.
+import 'client-only';
 import * as THREE from 'three';
 import { seededRandom } from '@/presenters/shared/random';
 import type { ShapeName } from '../contract';
