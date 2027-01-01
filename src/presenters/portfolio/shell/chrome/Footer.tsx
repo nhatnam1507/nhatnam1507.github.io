@@ -1,4 +1,4 @@
-// Page footer; the year comes from the build-time `now`, like every other date.
+// Page footer; the year renders from the build-time `now`, then services/footer-year.ts keeps it live.
 export function Footer({ now }: { now: Date }) {
   return (
     <footer className="footer">

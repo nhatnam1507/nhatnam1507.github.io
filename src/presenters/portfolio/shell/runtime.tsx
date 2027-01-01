@@ -25,6 +25,7 @@ import { attachJumps } from './services/navigation';
 import { startTracker } from './services/tracker';
 import { attachReveals, chromeIntro } from './services/reveals';
 import { attachCursor } from './services/cursor';
+import { startFooterYear } from './services/footer-year';
 import { createExport } from './services/export-cv';
 import { showToast } from './services/toast';
 import { boot } from './services/boot';
@@ -82,6 +83,7 @@ export function PageRuntime({ blocks, view }: { blocks: readonly BlockMeta[]; vi
     attachReveals();
     attachCursor(env, signal);
     startTracker({ sections, scene, signal });
+    startFooterYear(signal);
 
     // after the boot screen: tweens created here still belong to the context
     const afterBoot = contextSafe?.(() => {
