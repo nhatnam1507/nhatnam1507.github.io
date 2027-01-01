@@ -134,7 +134,7 @@ The CV has no page limit: the PDF runs as long as its content.
 | `.github/workflows/ci.yml`     | Every pull request                     | The **CV & site checks** job (required to merge)     |
 | `.github/workflows/deploy.yml` | Push to `main`, every Monday, manually | Same checks, a fresh PDF, and `out/` on GitHub Pages |
 
-The weekly deploy keeps build-time dates ("years of experience", "Present" roles) current. `public/assets/cv/` holds only a local copy of the PDF; the published one is always rebuilt.
+The weekly deploy keeps build-time dates ("years of experience", "Present" roles) current. The footer year is live in the browser. `public/assets/cv/` holds only a local copy of the PDF; the published one is always rebuilt.
 
 <details>
 <summary><b>One-time repository settings</b></summary>

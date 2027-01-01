@@ -182,3 +182,13 @@ test('scrolling through the stack plays a request, and scrolling back rewinds it
   await expect(caption).toHaveText(IDLE_CAPTION);
   await expect(lit).toHaveCount(0);
 });
+
+test('the footer year is live and rolls over at New Year in Hanoi', async ({ page }) => {
+  // Years after any build, so the build-time fallback can't pass. Only Date is fixed; timers keep running.
+  const year = page.locator('.footer .js-year');
+  await page.clock.setFixedTime('2050-12-31T16:59:59Z');
+  await page.goto('/');
+  await expect(year).toHaveText('2050');
+  await page.clock.setFixedTime('2050-12-31T17:00:00Z');
+  await expect(year).toHaveText('2051');
+});

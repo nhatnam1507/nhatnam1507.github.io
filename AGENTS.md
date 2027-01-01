@@ -98,7 +98,7 @@ Inside `presenters/`:
 - **To add a section:** create the folder → add the id to `SectionId` (and a `ShapeName` + `SHAPES` entry if it needs a new shape) → add it to `registry.ts` at its page position and to `behaviours.ts` → `@import` its CSS in `src/presenters/portfolio/portfolio.css` (an ordered list where cascade order matters).
 - Sections never call gsap from a React `useEffect` and never reach into shell DOM. Use `ctx.services.navigate(id)`, `.exportCv()`, `.toast(html)` and `ctx.navTargets`.
 
-`PageRuntime` (`shell/runtime.tsx`) runs everything inside one `useGSAP` effect, in this order: build ctx from `view` (`now` arrives as an ISO string) → create the scene (`null` without WebGL) → start Lenis (stopped) → jumps + export (provide `ctx.services`) → `mount` every block in registry order → reveals, cursor, tracker → boot screen → start Lenis, every `onReady`, `ScrollTrigger.refresh()`. Teardown aborts `ctx.signal`, and the `gsap.context` reverts tweens and triggers.
+`PageRuntime` (`shell/runtime.tsx`) runs everything inside one `useGSAP` effect, in this order: build ctx from `view` (`now` arrives as an ISO string) → create the scene (`null` without WebGL) → start Lenis (stopped) → jumps + export (provide `ctx.services`) → `mount` every block in registry order → reveals, cursor, tracker, footer year → boot screen → start Lenis, every `onReady`, `ScrollTrigger.refresh()`. Teardown aborts `ctx.signal`, and the `gsap.context` reverts tweens and triggers.
 
 ## React + GSAP rules
 
