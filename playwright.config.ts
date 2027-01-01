@@ -10,7 +10,9 @@ const CI = Boolean(process.env.CI);
 const executablePath = process.env.CHROMIUM_PATH || undefined;
 
 const desktopViewport = { width: 1440, height: 900 };
-const baseUse = { ...devices['Desktop Chrome'], launchOptions: { executablePath } };
+// From Chrome 159, headless WebGL without a GPU (CI) needs software rendering switched on explicitly.
+const launchOptions = { executablePath, args: ['--enable-unsafe-swiftshader'] };
+const baseUse = { ...devices['Desktop Chrome'], launchOptions };
 
 export default defineConfig({
   testDir: 'e2e',
